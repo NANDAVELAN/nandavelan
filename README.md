@@ -47,7 +47,7 @@ Right now I'm an embedded and product intern at **Coovum**, building camera-base
 
 <picture>
   <source media="(max-width: 640px)" srcset="./assets/datasheet-mobile.svg">
-  <img src="./assets/datasheet.svg" width="100%" alt="Datasheet for NDV-2027, drawn as a chip. CGPA 8.6 out of 10, 2 papers accepted, 15+ public projects, 2 internships, AWS Cloud Practitioner, 4 of 4 scan attacks blocked. Note: performance degrades if CHAI is not applied to pin 4.">
+  <img src="./assets/datasheet.svg" width="100%" alt="Datasheet for NDV-2027, drawn as a chip. CGPA 8.6 out of 10, 15+ public projects, 2 internships, AWS Cloud Practitioner, 4 of 4 scan attacks blocked. Note: performance degrades if CHAI is not applied to pin 4.">
 </picture>
 
 <a id="builds"></a>

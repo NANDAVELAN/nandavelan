@@ -149,7 +149,7 @@ def stack():
 
 # ---------------------------------------------------------------- datasheet
 
-SPECS = [("Academic output", "8.6", "CGPA / 10"), ("Papers accepted", "2", "IDCIoT, ICMSS"), ("Public projects", "15+", "on GitHub"),
+SPECS = [("Academic output", "8.6", "CGPA / 10"), ("Public projects", "15+", "on GitHub"),
          ("Industry exposure", "2", "internships"), ("Cloud rating", "AWS", "Cloud Practitioner"), ("Scan attacks blocked", "4 / 4", "see first build")]
 JOKE = "Note 1: performance degrades if CHAI is not applied to pin 4."
 SHEET_ALT = "Datasheet for NDV-2027. " + " ".join(f"{a}: {b} {c}." for a, b, c in SPECS) + " " + JOKE
@@ -172,9 +172,9 @@ def datasheet():
     body += f'<path d="M36 66H824" stroke="{COPPER}" stroke-width="2"/>' + package(48, 104)
     body += t(332, 104, "Parameter", 12, MUTED) + t(566, 104, "Typ", 12, MUTED) + t(660, 104, "Unit", 12, MUTED)
     for i, (a, b, c) in enumerate(SPECS):
-        y = 138 + i * 34
-        body += f'<path d="M332 {y-21}H824" stroke="{LINE}"/>' + t(332, y, a, 14, TEXT) + t(566, y, b, 15, COPPER) + t(660, y, c, 13, MUTED)
-    body += f'<path d="M332 {138+6*34-21}H824" stroke="{LINE}"/>' + t(332, 350, JOKE, 12, MUTED)
+        y = 140 + i * 40
+        body += f'<path d="M332 {y-24}H824" stroke="{LINE}"/>' + t(332, y, a, 14, TEXT) + t(566, y, b, 15, COPPER) + t(660, y, c, 13, MUTED)
+    body += f'<path d="M332 {140+len(SPECS)*40-24}H824" stroke="{LINE}"/>' + t(332, 350, JOKE, 12, MUTED)
     svg("datasheet.svg", 860, 376, body, SHEET_ALT)
 
     body = t(16, 44, "NDV-2027", 32, INK, "s") + t(16, 68, "Full-range ECE and data science part", 13, MUTED)
@@ -183,8 +183,8 @@ def datasheet():
         y = 368 + i * 34
         c = {"Cloud Practitioner": "CCP"}.get(c, c)
         body += f'<path d="M16 {y-21}H384" stroke="{LINE}"/>' + t(16, y, a, 13, TEXT) + t(196, y, b, 14, COPPER) + t(384, y, c, 12.5, MUTED, anchor="end")
-    note, _ = para(16, 586, JOKE, 368, 12)
-    svg("datasheet-mobile.svg", 400, 622, body + note, SHEET_ALT)
+    note, _ = para(16, 382 + len(SPECS) * 34, JOKE, 368, 12)
+    svg("datasheet-mobile.svg", 400, 418 + len(SPECS) * 34, body + note, SHEET_ALT)
 
 
 # ---------------------------------------------------------------- builds
