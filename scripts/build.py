@@ -330,7 +330,7 @@ def scan():
 
 # ---------------------------------------------------------------- log
 
-LOG = [("2023 to 2027", "B.E. in ECE", "Saveetha Engineering College", COPPER), ("Jun 2024", "Python developer intern", "VYTCDC Codenatives", GOLD),
+LOG = [("2023 to 2027", "B.E. ECE, minor in Data Science", "Saveetha Engineering College", COPPER), ("Jun 2024", "Python developer intern", "VYTCDC Codenatives", GOLD),
        ("Dec 2024", "Industrial exposure", "Chennai Port Trust", BLUE), ("Jul 2026, now", "Embedded product intern", "Coovum (COO24 Technologies)", GREEN)]
 LOG_ALT = "Log. " + " ".join(f"{a}: {b}, {c}." for a, b, c, _ in LOG)
 
@@ -338,7 +338,7 @@ LOG_ALT = "Log. " + " ".join(f"{a}: {b}, {c}." for a, b, c, _ in LOG)
 def log():
     body = '<path id="line" d="M0 28H860" stroke="#223040" stroke-width="2.4"/>'
     for i, (when, role, where, c) in enumerate(LOG):
-        x = 30 + i * 207
+        x = (30, 268, 462, 640)[i]
         body += f'<circle cx="{x+6}" cy="28" r="6" fill="{BG}" stroke="{c}" stroke-width="3"/>' + t(x, 57, when, 11, MUTED) + t(x, 80, role, 19, INK, "s") + t(x, 99, where, 11, c)
     svg("log.svg", 860, 118, body + packet("line", COPPER, 6, 0, 3.6), LOG_ALT)
 
