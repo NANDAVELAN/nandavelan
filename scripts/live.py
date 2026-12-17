@@ -125,13 +125,13 @@ def race(name, w, weeks, pitch, total, best_streak):
                 anim = (f'<animate attributeName="fill" calcMode="discrete" values="{SHADES[lv]};{SHADES[0]};{SHADES[lv]}" keyTimes="0;{at:.4f};.995" dur="{LAP}s" repeatCount="indefinite"/>')
             cells += f'<rect x="{x:.1f}" y="{y:.1f}" width="{cell}" height="{cell}" rx="3" fill="{SHADES[lv]}">{anim}</rect>'
 
-    head = t(x0, 40, "The season so far", 26, INK, "s") + lights(w - x0 - 87, 33)
-    foot = t(x0, y0 + 7 * pitch + 22, f"{total} contributions in the last year" if w > 500 else f"{total} contributions", 12.5, MUTED)
-    foot += t(w - x0, y0 + 7 * pitch + 22, f"longest streak {best_streak} days" if w > 500 else f"best streak {best_streak} days", 12.5, MUTED, anchor="end")
+    head = t(x0, 40, "The season so far", 25, INK, "s") + lights(w - x0 - 87, 33)
+    foot = t(x0, y0 + 7 * pitch + 22, f"{total} contributions this past year", 11.5, MUTED)
+    foot += t(w - x0, y0 + 7 * pitch + 22, f"best streak {best_streak} days", 11.5, MUTED, anchor="end")
     body = (f'{head}{cells}<g class="mv">{car()}<animateMotion dur="{LAP}s" repeatCount="indefinite" rotate="auto" calcMode="linear" '
             f'keyPoints="0;0;1" keyTimes="0;{GRID_START};1" path="{path}"/></g>{foot}')
     svg(name, w, round(y0 + 7 * pitch + 42), body,
-        f"A small race car laps the GitHub contribution grid and clears each day it drives over. {total} contributions in the last year, longest streak {best_streak} days.", gap=10)
+        f"A small race car laps the GitHub contribution grid and clears each day it drives over. {total} contributions in the last year, longest streak {best_streak} days.", gap=8, side=6)
 
 
 def trace(x, y, w, h, weeks):
@@ -140,20 +140,8 @@ def trace(x, y, w, h, weeks):
     top = max(max(totals), 1)
     pts = [(round(x + i * w / (len(totals) - 1), 1), round(y + h - h * v / top, 1)) for i, v in enumerate(totals)]
     line = "M" + " ".join(f"{a} {b}" for a, b in pts)
-    grid = "".join(f"M{x} {y+h*k/3:.1f}H{x+w}" for k in range(4))
-    months, last = "", None
-    for i, wk in enumerate(weeks):
-        d = date.fromisoformat(wk[0][0])
-        if d.month != last and (d.month - 1) % 3 == 0 and i < len(weeks) - 2:
-            months += t(pts[i][0], y + h + 20, d.strftime("%b"), 11.5, MUTED)
-        last = d.month
-    peak = totals.index(top)
-    px, py = pts[peak]
-    near_end = px > x + w - 90
     return (f'<defs><linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop stop-color="{COPPER}" stop-opacity=".28"/><stop offset="1" stop-color="{COPPER}" stop-opacity="0"/></linearGradient></defs>'
-            f'<path d="{grid}" stroke="{LINE}"/><path d="{line} V{y+h}H{x}Z" fill="url(#fade)"/><path id="trace" d="{line}" fill="none" stroke="{COPPER}" stroke-width="2.2" stroke-linejoin="round"/>'
-            f'{packet("trace", INK, 9, 0, 3.5)}{months}<circle cx="{px}" cy="{py}" r="4" fill="{GOLD}"/>'
-            + t(px + (-10 if near_end else 10), py + 4, f"{top} in a week", 12, GOLD, anchor="end" if near_end else "start", extra=f'stroke="{BG}" stroke-width="6" paint-order="stroke"'))
+            f'<path d="{line} V{y+h}H{x}Z" fill="url(#fade)"/><path id="trace" d="{line}" fill="none" stroke="{COPPER}" stroke-width="2" stroke-linejoin="round"/>{packet("trace", INK, 8, 0, 3)}')
 
 
 def tyre(x, y, colour, count, name, dur):
@@ -163,28 +151,21 @@ def tyre(x, y, colour, count, name, dur):
 
 
 def telemetry(gh, lc):
-    solved, langs = lc["solved"], ", ".join(f"{n} {c}" for n, c in lc["languages"])
+    solved = lc["solved"]
     compounds = [(RED, solved["Easy"], "Easy", 9), (GOLD, solved["Medium"], "Medium", 6), (INK, solved["Hard"], "Hard", 4)]
-    alt = (f"Weekly GitHub contributions as a speed trace, and LeetCode problems solved shown as tyre compounds: {solved['Easy']} easy, "
-           f"{solved['Medium']} medium, {solved['Hard']} hard. Languages: {langs}.")
-    body = t(36, 46, "Pace, week by week", 26, INK, "s") + trace(36, 76, 440, 120, gh["weeks"])
-    body += f'<path d="M510 28V222" stroke="{LINE}"/>' + t(544, 46, "LeetCode, by compound", 26, INK, "s")
-    body += "".join(tyre(586 + i * 100, 112, *c) for i, c in enumerate(compounds))
-    body += t(544, 216, f"{solved['All']} solved: {langs}", 12.5, MUTED)
-    svg("telemetry.svg", 860, 242, body, alt)
-
-    body = t(16, 40, "Pace, week by week", 26, INK, "s") + trace(16, 70, 368, 110, gh["weeks"])
-    body += f'<path d="M16 224H384" stroke="{LINE}"/>' + t(16, 264, "LeetCode, by compound", 26, INK, "s")
-    body += "".join(tyre(70 + i * 130, 328, *c) for i, c in enumerate(compounds))
-    body += t(16, 420, f"{solved['All']} solved: {langs}", 12.5, MUTED)
-    svg("telemetry-mobile.svg", 400, 442, body, alt)
+    peak = max(sum(c for _, c in wk) for wk in gh["weeks"])
+    body = t(20, 36, "Pace and tyres", 25, INK, "s") + t(380, 34, f"best week: {peak} contributions", 11.5, MUTED, anchor="end")
+    body += trace(20, 54, 360, 34, gh["weeks"]) + f'<path d="M20 100H380" stroke="{LINE}"/>'
+    body += "".join(f'<g transform="translate({52 + i * 70} 142) scale(.74)">{tyre(0, 0, *c)}</g>' for i, c in enumerate(compounds))
+    body += t(250, 128, f"{solved['All']} LeetCode", 12.5, INK) + "".join(t(250, 148 + i * 17, f"{n} {c}", 11.5, MUTED) for i, (n, c) in enumerate(lc["languages"]))
+    svg("telemetry.svg", 400, 206, body, f"Weekly GitHub contributions as a speed trace, best week {peak}. LeetCode problems solved shown as tyres: "
+        f"{solved['Easy']} easy, {solved['Medium']} medium, {solved['Hard']} hard.", gap=8, side=6)
 
 
 if __name__ == "__main__":
     data = load()
     gh = data["github"]
     best = streak([c for wk in gh["weeks"] for _, c in wk])
-    race("race.svg", 860, gh["weeks"], 15, gh["total"], best)
-    race("race-mobile.svg", 400, gh["weeks"][-26:], 14, gh["total"], best)
+    race("race.svg", 400, gh["weeks"][-26:], 14, gh["total"], best)  # the last six months
     telemetry(gh, data["leetcode"])
     print(f"{gh['total']} contributions, {data['leetcode']['solved']['All']} LeetCode problems")

@@ -24,7 +24,7 @@ Right now I'm an embedded and product intern at **Coovum**, building camera-base
 
 <picture>
   <source media="(max-width: 640px)" srcset="./assets/stack-mobile.svg">
-  <img src="./assets/stack.svg" width="100%" alt="Stack, layer by layer: chips, devices, apps, data and cloud, AI and analytics. Full list in the text below.">
+  <img src="./assets/stack.svg" width="100%" alt="Stack, layer by layer: chips, devices, apps, data and cloud, AI and analytics, and languages. Full list in the text below.">
 </picture>
 
 <details>
@@ -47,7 +47,7 @@ Right now I'm an embedded and product intern at **Coovum**, building camera-base
 
 <picture>
   <source media="(max-width: 640px)" srcset="./assets/datasheet-mobile.svg">
-  <img src="./assets/datasheet.svg" width="100%" alt="Datasheet for NDV-2027, drawn as a chip. CGPA 8.6 out of 10, 15+ public projects, 2 internships, AWS Cloud Practitioner, 4 of 4 scan attacks blocked. Note: performance degrades if CHAI is not applied to pin 4.">
+  <img src="./assets/datasheet.svg" width="100%" alt="Datasheet for SPS-2027, drawn as a chip. CGPA 8.6 out of 10, 15+ public projects, 2 internships, AWS certified, 4 of 4 scan attacks blocked. Note: degrades if CHAI is not applied to pin 4.">
 </picture>
 
 <a id="builds"></a>
@@ -62,12 +62,12 @@ Right now I'm an embedded and product intern at **Coovum**, building camera-base
 </a>
 
 <p align="center">
-  <a href="https://github.com/NANDAVELAN/pricepulse"><img src="./assets/build-pricepulse.svg" width="276" alt="PricePulse. A retail lakehouse on AWS that reprices against competitors."></a>
-  <a href="https://github.com/NANDAVELAN/PadhAi"><img src="./assets/build-padhai.svg" width="276" alt="PadhAI. A tutor that answers from your notes and cites the page."></a>
-  <a href="https://github.com/NANDAVELAN/scamshield"><img src="./assets/build-scamshield.svg" width="276" alt="ScamShield. Three AI agents check a message, one clear verdict returns."></a>
-  <a href="https://github.com/NANDAVELAN/smartclassroom"><img src="./assets/build-smartclassroom.svg" width="276" alt="Smart Classroom. Live fire-risk and air forecasts from simulated sensors."></a>
-  <a href="https://github.com/NANDAVELAN/deepsafe-edge-pipeline"><img src="./assets/build-deepsafe.svg" width="276" alt="DeepSafe. FPGA safety watch for workers in manholes. Team build."></a>
-  <a href="https://github.com/NANDAVELAN/agv-line-follower"><img src="./assets/build-agv.svg" width="276" alt="AGV Line Follower. A PID robot that stops for obstacles and reads colour markers."></a>
+  <a href="https://github.com/NANDAVELAN/pricepulse"><img src="./assets/build-pricepulse.svg" width="277" alt="PricePulse. A retail warehouse on AWS that reprices against competitors."></a>
+  <a href="https://github.com/NANDAVELAN/PadhAi"><img src="./assets/build-padhai.svg" width="277" alt="PadhAI. Answers from your notes with page citations and live focus tracking."></a>
+  <a href="https://github.com/NANDAVELAN/scamshield"><img src="./assets/build-scamshield.svg" width="277" alt="ScamShield. Three AI agents check a message, one clear verdict returns."></a>
+  <a href="https://github.com/NANDAVELAN/smartclassroom"><img src="./assets/build-smartclassroom.svg" width="277" alt="Smart Classroom. Live fire-risk and air forecasts from simulated sensors."></a>
+  <a href="https://github.com/NANDAVELAN/deepsafe-edge-pipeline"><img src="./assets/build-deepsafe.svg" width="277" alt="DeepSafe. FPGA safety watch for workers in manholes. Team build."></a>
+  <a href="https://github.com/NANDAVELAN/agv-line-follower"><img src="./assets/build-agv.svg" width="277" alt="AGV Line Follower. A PID robot that stops for obstacles and reads colour markers."></a>
 </p>
 
 <details>
@@ -76,8 +76,8 @@ Right now I'm an embedded and product intern at **Coovum**, building camera-base
 | Project | What it does |
 |:--|:--|
 | [Secure Scan Chain](https://github.com/NANDAVELAN/secure-scan-chain) | Blocks scan-chain read and write attacks on an AES-128 coprocessor beside a RISC-V core, for 58 LUTs. Two papers accepted. |
-| [PricePulse](https://github.com/NANDAVELAN/pricepulse) | Every bill from the till streams into a lakehouse on AWS, and competitor prices reprice the shelf. |
-| [PadhAI](https://github.com/NANDAVELAN/PadhAi) | Turns your own notes into a tutor that shows the page it got the answer from. |
+| [PricePulse](https://github.com/NANDAVELAN/pricepulse) | Every bill from the till streams into a Redshift warehouse on AWS, and competitor prices reprice the shelf. |
+| [PadhAI](https://github.com/NANDAVELAN/PadhAi) | Turns your own notes into a tutor that shows the page it got the answer from. Optional camera focus tracking runs entirely in the browser. |
 | [ScamShield](https://github.com/NANDAVELAN/scamshield) | Sends a suspicious message to three AI investigators at once, then gives one verdict. Still works offline. |
 | [Smart Classroom](https://github.com/NANDAVELAN/smartclassroom) | Fire-risk scoring, anomaly alerts and an air-quality forecast, on simulated sensors. |
 | [DeepSafe](https://github.com/NANDAVELAN/deepsafe-edge-pipeline) | Watches workers in manholes and tunnels. The FPGA reads the sensors; my Python side scores the risk. Team hackathon build. |
@@ -85,7 +85,18 @@ Right now I'm an embedded and product intern at **Coovum**, building camera-base
 
 </details>
 
-More on the bench: [LifeLink+](https://github.com/NANDAVELAN/lifelink-plus) · [Medical Records](https://github.com/NANDAVELAN/medical-records) · [Music Player](https://github.com/NANDAVELAN/music-player) · [Port Detective](https://github.com/NANDAVELAN/portdetect) · [Embedded ARM Programs](https://github.com/NANDAVELAN/embedded-arm-programs) · [STM32 FreeRTOS](https://github.com/NANDAVELAN/stm32-freertos-projects) · [Air Quality Monitor](https://github.com/NANDAVELAN/AQI)
+#### Also on the bench
+
+<p align="center">
+  <a href="https://github.com/NANDAVELAN/lifelink-plus"><img src="./assets/bench-lifelink.svg" width="207" alt="LifeLink+, volunteers meet NGOs"></a>
+  <a href="https://github.com/NANDAVELAN/medical-records"><img src="./assets/bench-medical.svg" width="207" alt="Medical Records, patient records with staff roles"></a>
+  <a href="https://github.com/NANDAVELAN/music-player"><img src="./assets/bench-music.svg" width="207" alt="Music Player, a library and playlists"></a>
+  <a href="https://github.com/NANDAVELAN/portdetect"><img src="./assets/bench-port.svg" width="207" alt="Port Detective, finds what is using a port"></a>
+  <a href="https://github.com/NANDAVELAN/embedded-arm-programs"><img src="./assets/bench-arm.svg" width="207" alt="Embedded ARM programs, LPC1768 in C"></a>
+  <a href="https://github.com/NANDAVELAN/stm32-freertos-projects"><img src="./assets/bench-rtos.svg" width="207" alt="STM32 FreeRTOS, queues and semaphores"></a>
+  <a href="https://github.com/NANDAVELAN/AQI"><img src="./assets/bench-air.svg" width="207" alt="Air Quality Monitor, gas sensors on STM32"></a>
+  <a href="https://github.com/NANDAVELAN/attendance-register"><img src="./assets/bench-attendance.svg" width="207" alt="Attendance Register, my first build, 2022"></a>
+</p>
 
 <a id="log"></a>
 
@@ -112,29 +123,26 @@ More on the bench: [LifeLink+](https://github.com/NANDAVELAN/lifelink-plus) · [
 
 ### 05 &nbsp;race day
 
-Formula 1 is sensors, telemetry and split-second analytics at 300 km/h, so naturally I'm a fan. The car drives my real GitHub year, redrawn every day.
+Formula 1 is sensors, telemetry and split-second analytics at 300 km/h, so naturally I'm a fan. The car laps my real GitHub contributions, redrawn every day.
 
-<picture>
-  <source media="(max-width: 640px)" srcset="./assets/race-mobile.svg">
-  <img src="./assets/race.svg" width="100%" alt="A small race car laps my GitHub contribution grid and clears each day it drives over.">
-</picture>
-<picture>
-  <source media="(max-width: 640px)" srcset="./assets/telemetry-mobile.svg">
-  <img src="./assets/telemetry.svg" width="100%" alt="Weekly GitHub contributions drawn as a speed trace, and LeetCode problems solved shown as soft, medium and hard tyres.">
-</picture>
+<p align="center">
+  <img src="./assets/race.svg" width="418" alt="A small race car laps the last six months of my GitHub contributions and clears each day it drives over.">
+  <img src="./assets/telemetry.svg" width="418" alt="Weekly GitHub contributions drawn as a speed trace, and LeetCode problems solved shown as soft, medium and hard tyres.">
+</p>
 
 <a id="contact"></a>
 
 ### 06 &nbsp;contact
 
 <p align="center">
-  <img src="https://github.com/user-attachments/assets/982ea359-bcca-483f-a35e-695407f635c1" width="170" alt="A black cat in a hacker den, typing furiously on a laptop">
+  <img src="https://github.com/user-attachments/assets/982ea359-bcca-483f-a35e-695407f635c1" width="130" alt="A black cat in a hacker den, typing furiously on a laptop">
 </p>
 
 <p align="center">
   <a href="https://www.linkedin.com/in/nandavelan-sps"><img src="./assets/btn-linkedin.svg" height="40" alt="LinkedIn"></a>
   <a href="mailto:nandavelansps@gmail.com"><img src="./assets/btn-email.svg" height="40" alt="Email"></a>
   <a href="https://leetcode.com/u/nandy_13/"><img src="./assets/btn-leetcode.svg" height="40" alt="LeetCode"></a>
+  <a href="https://www.instagram.com/nanda_velan/"><img src="./assets/btn-instagram.svg" height="40" alt="Instagram, @nanda_velan"></a>
 </p>
 
 <img src="./assets/road.svg" width="100%" alt="A motorbike rides a night road with its headlight on. See you on the road.">

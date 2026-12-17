@@ -76,12 +76,14 @@ def pulse(attr, values, dur, begin=0):
     return f'<animate attributeName="{attr}" values="{values}" dur="{dur}s" begin="{begin}s" repeatCount="indefinite"/>'
 
 
-def svg(name, w, h, body, label, bg=BG, radius=12, gap=0):
-    """Write a card. `gap` adds empty space below it, because README images cannot have margins."""
+def svg(name, w, h, body, label, bg=BG, radius=12, gap=0, side=9, border="#33415a"):
+    """Write a bordered card. `gap` and `side` add empty space around it, because README images cannot have margins."""
     ASSETS.mkdir(exist_ok=True)
+    full_w, full_h = w + 2 * side, h + gap
     doc = (
-        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h+gap}" width="{w}" height="{h+gap}" role="img" aria-label="{escape(label, quote=True)}">'
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{-side} 0 {full_w} {full_h}" width="{full_w}" height="{full_h}" role="img" aria-label="{escape(label, quote=True)}">'
         f'{STYLE}<clipPath id="card"><rect width="{w}" height="{h}" rx="{radius}"/></clipPath>'
-        f'<g clip-path="url(#card)"><rect width="{w}" height="{h}" fill="{bg}"/>{body}</g></svg>\n'
+        f'<g clip-path="url(#card)"><rect width="{w}" height="{h}" fill="{bg}"/>{body}</g>'
+        f'<rect x=".75" y=".75" width="{w-1.5}" height="{h-1.5}" rx="{radius-.75}" fill="none" stroke="{border}" stroke-width="1.5"/></svg>\n'
     )
     (ASSETS / name).write_text(doc, encoding="utf-8", newline="\n")

@@ -4,7 +4,7 @@ Edit the words here, run it, and commit the new files in assets/.
 """
 
 from kit import (ASSETS, BG, BLUE, CARD, COPPER, GOLD, GREEN, INK, LINE, LINE2, MUTED, RED, STRIP, TEXT,
-                 b64, packet, para, pulse, svg, t, tags)
+                 b64, packet, para, pulse, svg, t, tags, wrap)
 
 # ---------------------------------------------------------------- banner parts
 
@@ -98,7 +98,7 @@ def hero():
     body = (art + f'<rect y="232" width="860" height="108" fill="{STRIP}"/>' + photo(36, 246, 80)
             + t(134, 288, "Nandavelan S P S", 42, INK, "s") + t(136, 315, "From sensors and silicon to AI, cloud and dashboards.", 13, MUTED)
             + f'<g transform="translate({x2} 254)">{p2}</g><g transform="translate({x2-w1-10} 254)">{p1}</g>')
-    svg("hero.svg", 860, 340, body, HERO_ALT)
+    svg("hero.svg", 860, 340, body, HERO_ALT, gap=4)
 
     wires = ('<g stroke="#223040" stroke-width="2.5" fill="none"><path id="p1" d="M78 92H88L94 86V59H104"/><path id="p2" d="M78 92H88L94 98V149H104"/>'
              '<path id="p3" d="M236 59H262"/><path id="p4" d="M236 149H246L252 143V65L258 59H262"/><path id="p5" d="M321 190V214L311 224H252"/></g>')
@@ -110,81 +110,77 @@ def hero():
     body = (art + f'<rect y="270" width="400" height="170" fill="{STRIP}"/>' + photo(16, 288, 72) + t(102, 324, "Nandavelan S P S", 37, INK, "s")
             + t(104, 350, "From sensors and silicon to", 13, MUTED) + t(104, 369, "AI, cloud and dashboards.", 13, MUTED)
             + f'<g transform="translate(16 394)">{p1}</g><g transform="translate({16+w1+8} 394)">{p2}</g>')
-    svg("hero-mobile.svg", 400, 440, body, HERO_ALT)
+    svg("hero-mobile.svg", 400, 440, body, HERO_ALT, gap=4)
 
 
 # ---------------------------------------------------------------- stack
 
 STACK = [
-    ("Chips", COPPER, ["RTL in Verilog", "RISC-V SoC", "Secure scan", "Zynq, Spartan-7", "Vivado", "Cadence"]),
+    ("Chips", COPPER, ["RTL in Verilog", "RISC-V SoC", "Secure scan", "Zynq", "Spartan-7", "Vivado"]),
     ("Devices", BLUE, ["Embedded C", "FreeRTOS", "STM32, ESP32", "LPC1768", "MQTT, IoT", "PID control"]),
     ("Apps", INK, ["FastAPI", "React", "Express", "Firebase", "Android", "Streamlit"]),
-    ("Data, cloud", GOLD, ["PySpark", "Databricks", "BigQuery", "Redshift", "Lakehouse ETL", "AWS, Azure, GCP"]),
-    ("AI, analytics", GREEN, ["AI agents", "Agent harness", "Guardrails", "LLM evals", "Hybrid RAG", "Forecasting"]),
+    ("Data, cloud", GOLD, ["PySpark", "Databricks", "BigQuery", "Redshift", "Lakehouse", "AWS, Azure, GCP"]),
+    ("AI, analytics", GREEN, ["Agents", "Harness", "Guardrails", "LLM evals", "Hybrid RAG", "Forecasting"]),
 ]
-LANGUAGES = "C  ·  C++  ·  Python  ·  Java  ·  SQL  ·  Verilog  ·  TypeScript"
-STACK_ALT = "Stack. " + " ".join(f"{n}: {', '.join(i)}." for n, _, i in STACK) + " Languages: C, C++, Python, Java, SQL, Verilog, TypeScript."
+LANGUAGES = ["Python", "C, C++", "Java", "SQL", "Verilog", "TypeScript"]
+STACK_ALT = "Stack. " + " ".join(f"{n}: {', '.join(i)}." for n, _, i in STACK) + " Languages: Python, C, C++, Java, SQL, Verilog, TypeScript."
 
 
 def stack():
-    body = f'<path id="bus" d="M36 72H824" stroke="#223040" stroke-width="2.5"/>'
-    for i, (name, colour, items) in enumerate(STACK):
-        x = 36 + i * 166
-        body += t(x, 46, name, 24, INK, "s") + f'<circle cx="{x+5}" cy="72" r="5" fill="{BG}" stroke="{colour}" stroke-width="2.5"/>'
-        body += "".join(t(x, 106 + k * 23, it, 13.5, TEXT) for k, it in enumerate(items))
-    body += packet("bus", COPPER, 5, 0, 4) + packet("bus", GOLD, 5, 2.5, 4)
-    body += f'<path d="M36 246H824" stroke="{LINE}"/>' + t(430, 272, LANGUAGES, 13, MUTED, anchor="middle", extra='xml:space="preserve"')
-    svg("stack.svg", 860, 294, body, STACK_ALT)
+    body = '<path id="bus" d="M30 62H830" stroke="#223040" stroke-width="2.2"/>'
+    for i, (name, colour, items) in enumerate(STACK + [("Languages", MUTED, LANGUAGES)]):
+        x = 30 + i * 137
+        body += t(x, 42, name, 21, INK, "s") + f'<circle cx="{x+5}" cy="62" r="4.5" fill="{BG}" stroke="{colour}" stroke-width="2.4"/>'
+        body += "".join(t(x, 88 + k * 17.5, it, 12, TEXT) for k, it in enumerate(items))
+    svg("stack.svg", 860, 196, body + packet("bus", COPPER, 5, 0, 3.6), STACK_ALT)
 
-    body, y = "", 42
-    for name, colour, items in STACK:
-        tg, h = tags(34, y + 14, items, 350, 12.5)
-        body += t(34, y, name, 25, INK, "s") + tg + f'<circle cx="18" cy="{y-7}" r="4.5" fill="{BG}" stroke="{colour}" stroke-width="2.5"/>'
-        y += h + 52
-    tg, h = tags(34, y + 14, ["C", "C++", "Python", "Java", "SQL", "Verilog", "TypeScript"], 350, 12.5)
-    body = f'<path id="bus" d="M18 20V{y-7}" stroke="#223040" stroke-width="2.5"/>' + body + t(34, y, "Languages", 25, INK, "s") + tg
-    body += f'<circle cx="18" cy="{y-7}" r="4.5" fill="{BG}" stroke="{MUTED}" stroke-width="2.5"/>' + packet("bus", COPPER, 5, 0, 4)
-    svg("stack-mobile.svg", 400, y + h + 34, body, STACK_ALT)
+    body = t(20, 36, "Stack", 25, INK, "s") + t(380, 34, "chip to chart", 11.5, MUTED, anchor="end")
+    for i, (name, colour, items) in enumerate(STACK + [("Languages", MUTED, LANGUAGES)]):
+        y = 66 + i * 36
+        body += f'<circle cx="25" cy="{y-5}" r="4" fill="{BG}" stroke="{colour}" stroke-width="2.4"/>' + t(39, y, name, 17.5, INK, "s")
+        lines = wrap(", ".join(items), 36)
+        assert len(lines) <= 2, f"{name}: too long for the card"
+        body += "".join(t(134, y - 8 + k * 15 if len(lines) == 2 else y - 1, ln, 11.5, TEXT) for k, ln in enumerate(lines))
+    body = f'<path id="bus" d="M25 61V{61+len(STACK)*36}" stroke="#223040" stroke-width="2.2"/>' + body + packet("bus", COPPER, 4, 0, 3.4)
+    svg("stack-mobile.svg", 400, 272, body, STACK_ALT, side=6)
 
 
 # ---------------------------------------------------------------- datasheet
 
-SPECS = [("Academic output", "8.6", "CGPA / 10"), ("Public projects", "15+", "on GitHub"),
-         ("Industry exposure", "2", "internships"), ("Cloud rating", "AWS", "Cloud Practitioner"), ("Scan attacks blocked", "4 / 4", "see first build")]
-JOKE = "Note 1: performance degrades if CHAI is not applied to pin 4."
-SHEET_ALT = "Datasheet for NDV-2027. " + " ".join(f"{a}: {b} {c}." for a, b, c in SPECS) + " " + JOKE
+SPECS = [("CGPA", "8.6 / 10"), ("Public projects", "15+"), ("Internships", "2"), ("Cloud", "AWS certified"), ("Scan attacks blocked", "4 / 4")]
+JOKE = "Degrades if CHAI is not applied to pin 4."
+SHEET_ALT = "Datasheet for SPS-2027, a full-range ECE and data science part. " + " ".join(f"{a}: {b}." for a, b in SPECS) + " Note: " + JOKE
 
 
-def package(x, y):
-    left, right = ["ADC", "RTL", "MQTT", "CHAI"], ["SQL", "ETL", "ML", "OUT"]
-    out = f'<g transform="translate({x} {y})"><rect x="60" width="110" height="214" rx="8" fill="{CARD}" stroke="#56647a" stroke-width="2"/><path d="M103 1a12 12 0 0 0 24 0" fill="{BG}" stroke="#56647a" stroke-width="2"/>'
-    for i in range(4):
-        yy = 38 + i * 46
-        out += f'<rect x="44" y="{yy-5}" width="16" height="10" fill="#7a869a"/><rect x="170" y="{yy-5}" width="16" height="10" fill="#7a869a"/>'
-        out += t(37, yy + 4, left[i], 12, GOLD if i == 3 else TEXT, anchor="end") + t(193, yy + 4, right[i], 12)
-        out += t(67, yy + 4, str(i + 1), 10, MUTED) + t(163, yy + 4, str(8 - i), 10, MUTED, anchor="end")
-    out += f'<circle class="mv" cx="52" cy="176" r="11" fill="none" stroke="{GOLD}" stroke-width="1.5">{pulse("opacity", "1;0;1", 1.8)}</circle>'
-    return out + f'<g transform="rotate(-90 115 107)">' + t(115, 115, "NDV-2027", 27, INK, "s", "middle") + "</g></g>"
+SPEC_NOTES = ["B.E. in ECE, 2027", "on GitHub", "embedded, Python", "Cloud Practitioner", "see Secure Scan Chain"]
+
+
+def package():
+    chip = f'<rect x="58" width="50" height="146" rx="5" fill="{CARD}" stroke="#56647a" stroke-width="1.8"/><path d="M76 1a7 7 0 0 0 14 0" fill="{BG}" stroke="#56647a" stroke-width="1.6"/>'
+    for i, (a, c) in enumerate(zip(["ADC", "RTL", "IoT", "CHAI"], ["SQL", "ETL", "ML", "OUT"])):
+        y = 28 + i * 31
+        chip += f'<path d="M47 {y}H58M108 {y}H119" stroke="#7a869a" stroke-width="6"/>' + t(43, y + 4, a, 11, GOLD if i == 3 else TEXT, anchor="end") + t(123, y + 4, c, 11)
+    chip += f'<circle class="mv" cx="52" cy="121" r="8" fill="none" stroke="{GOLD}" stroke-width="1.5">{pulse("opacity", "1;0;1", 1.8)}</circle>'
+    chip += '<g transform="rotate(-90 83 76)">' + t(83, 81.5, "SPS-2027", 18, INK, "s", "middle") + "</g>"
+    return chip
 
 
 def datasheet():
-    body = t(36, 50, "NDV-2027", 32, INK, "s") + t(824, 47, "Full-range ECE and data science part, chip to chart", 13, MUTED, anchor="end")
-    body += f'<path d="M36 66H824" stroke="{COPPER}" stroke-width="2"/>' + package(48, 104)
-    body += t(332, 104, "Parameter", 12, MUTED) + t(566, 104, "Typ", 12, MUTED) + t(660, 104, "Unit", 12, MUTED)
-    for i, (a, b, c) in enumerate(SPECS):
-        y = 140 + i * 40
-        body += f'<path d="M332 {y-24}H824" stroke="{LINE}"/>' + t(332, y, a, 14, TEXT) + t(566, y, b, 15, COPPER) + t(660, y, c, 13, MUTED)
-    body += f'<path d="M332 {140+len(SPECS)*40-24}H824" stroke="{LINE}"/>' + t(332, 350, JOKE, 12, MUTED)
-    svg("datasheet.svg", 860, 376, body, SHEET_ALT)
+    body = t(30, 40, "SPS-2027", 27, INK, "s") + t(830, 38, "full-range ECE and data science part, chip to chart", 12, MUTED, anchor="end") + f'<path d="M30 54H830" stroke="{COPPER}" stroke-width="1.8"/>'
+    body += f'<g transform="translate(62 72)">{package()}</g>'
+    for i, (a, v) in enumerate(SPECS):
+        y = 84 + i * 27
+        body += t(330, y, a, 13, TEXT) + t(570, y, v, 13.5, COPPER) + t(830, y, SPEC_NOTES[i], 12, MUTED, anchor="end") + f'<path d="M330 {y+9.5}H830" stroke="{LINE}"/>'
+    body += t(330, 219, "Note 1: " + JOKE, 11.5, MUTED)
+    svg("datasheet.svg", 860, 236, body, SHEET_ALT)
 
-    body = t(16, 44, "NDV-2027", 32, INK, "s") + t(16, 68, "Full-range ECE and data science part", 13, MUTED)
-    body += f'<path d="M16 84H384" stroke="{COPPER}" stroke-width="2"/>' + package(85, 108)
-    for i, (a, b, c) in enumerate(SPECS):
-        y = 368 + i * 34
-        c = {"Cloud Practitioner": "CCP"}.get(c, c)
-        body += f'<path d="M16 {y-21}H384" stroke="{LINE}"/>' + t(16, y, a, 13, TEXT) + t(196, y, b, 14, COPPER) + t(384, y, c, 12.5, MUTED, anchor="end")
-    note, _ = para(16, 382 + len(SPECS) * 34, JOKE, 368, 12)
-    svg("datasheet-mobile.svg", 400, 418 + len(SPECS) * 34, body + note, SHEET_ALT)
+    body = t(20, 36, "SPS-2027", 25, INK, "s") + t(380, 34, "full-range ECE + DS part", 11.5, MUTED, anchor="end") + f'<path d="M20 49H380" stroke="{COPPER}" stroke-width="1.8"/>'
+    body += f'<g transform="translate(8 68)">{package()}</g>'
+    for i, (a, v) in enumerate(SPECS):
+        y = 84 + i * 31
+        body += t(178, y, a, 11.5, TEXT) + t(380, y, v, 12.5, COPPER, anchor="end") + (f'<path d="M178 {y+11}H380" stroke="{LINE}"/>' if i < 4 else "")
+    body += t(20, 250, "Note 1: " + JOKE, 11, MUTED)
+    svg("datasheet-mobile.svg", 400, 272, body, SHEET_ALT, side=6)
 
 
 # ---------------------------------------------------------------- builds
@@ -262,8 +258,8 @@ def art_classroom():
 
 # title, art, the part of the art to show (x, y, width; height follows), one line, tech
 BUILDS = {
-    "pricepulse": ("PricePulse", art_pricepulse, (104, 18, 292), "A retail lakehouse on AWS that reprices against competitors.", "AWS, Redshift, PySpark"),
-    "padhai": ("PadhAI", art_padhai, (82, 14, 314), "A tutor that answers from your notes and cites the page.", "FastAPI, pgvector, LangGraph"),
+    "pricepulse": ("PricePulse", art_pricepulse, (104, 18, 292), "A retail warehouse on AWS that reprices against competitors.", "Redshift, Glue, PySpark, S3"),
+    "padhai": ("PadhAI", art_padhai, (82, 14, 314), "Answers from your notes with page citations and live focus tracking.", "FastAPI, pgvector, MediaPipe"),
     "scamshield": ("ScamShield", art_scamshield, (-8, 3, 296), "Three AI agents check a message, one clear verdict returns.", "Google ADK, Gemini, Android"),
     "smartclassroom": ("Smart Classroom", art_classroom, (118, 18, 278), "Live fire-risk and air forecasts from simulated sensors.", "MQTT, scikit-learn, Streamlit"),
     "deepsafe": ("DeepSafe", art_deepsafe, (96, 42, 294), "FPGA safety watch for workers in manholes. Team build.", "PYNQ-Z2, Python, Flask"),
@@ -277,8 +273,8 @@ def builds():
         view = f'<svg width="{CARD_W}" height="{ART_H}" viewBox="{x} {y} {w} {round(w * ART_H / CARD_W, 1)}">{art()}</svg>'
         words, n = para(14, 168, text, 252, 11.5, TEXT, 1.45)
         assert n <= 2, f"{title}: the line is too long for the card"
-        body = f'<rect width="{CARD_W}" height="{ART_H}" fill="#080b10"/>{view}<path d="M0 {ART_H}H{CARD_W}" stroke="{LINE}"/>' + t(14, 147, title, 22, INK, "s") + words + t(14, 208, tech, 11, MUTED)
-        svg(f"build-{key}.svg", CARD_W, 222, body, f"{title}. {text} {tech}.", gap=8)
+        body = f'<rect width="{CARD_W}" height="{ART_H}" fill="#07090d"/>{view}<path d="M0 {ART_H}H{CARD_W}" stroke="{LINE2}" stroke-width="1.5"/>' + t(14, 147, title, 22, INK, "s") + words + t(14, 208, tech, 11, MUTED)
+        svg(f"build-{key}.svg", CARD_W, 222, body, f"{title}. {text} {tech}.", bg="#121a25", gap=13, side=6, border="#43536f")
 
 
 SCAN_TITLE = "Secure Scan Chain"
@@ -316,46 +312,64 @@ def scan():
     tech = ["Verilog", "RISC-V", "AES-128", "Spartan-7", "Vivado"]
     words, _ = para(30, 78, SCAN_TEXT, 372, 12.5, TEXT)
     tg, _ = tags(30, 154, tech, 400, 11)
-    body = f'<rect x="434" width="426" height="192" fill="#080b10"/><path d="M434 0V192" stroke="{LINE}"/>' + t(30, 48, SCAN_TITLE, 31, INK, "s") + words
+    body = f'<rect x="434" width="426" height="192" fill="#07090d"/><path d="M434 0V192" stroke="{LINE2}" stroke-width="1.5"/>' + t(30, 48, SCAN_TITLE, 31, INK, "s") + words
     body += t(30, 141, "2 papers accepted: IDCIoT 2027, ICMSS 2026", 12, GOLD) + tg
     body += '<g transform="translate(447 2)"><path d="M10 76H84M316 76H390" stroke="#223040" stroke-width="2.5"/>' + chain(112, 60, 5, 37, 32) + padlock(92, 78) + padlock(308, 78)
     body += attack(8, 62, 64) + zeros(328, 378, 64) + t(8, 152, "attacker writes", 12, RED) + t(392, 152, "attacker reads", 12, MUTED, anchor="end") + "</g>"
-    svg("build-scan.svg", 860, 192, body, SCAN_ALT, gap=8)
+    svg("build-scan.svg", 860, 192, body, SCAN_ALT, bg="#121a25", gap=13, border="#43536f")
 
-    body = '<rect width="400" height="186" fill="#080b10"/><path d="M10 76H84M316 76H390" stroke="#223040" stroke-width="2.5"/>'
+    body = '<rect width="400" height="186" fill="#07090d"/><path d="M10 76H84M316 76H390" stroke="#223040" stroke-width="2.5"/>'
     body += chain(112, 60, 5, 37, 32) + padlock(92, 78) + padlock(308, 78) + attack(8, 62, 64) + zeros(328, 378, 64)
     body += t(12, 152, "attacker writes", 12, RED) + t(388, 152, "attacker reads", 12, MUTED, anchor="end") + f'<path d="M0 186H400" stroke="{LINE}"/>'
     words, n = para(16, 254, SCAN_TEXT, 368, 12.5, TEXT)
     y = 254 + n * 18.75 + 8
     tg, h = tags(16, y + 34, ["Verilog", "RISC-V", "AES-128", "Spartan-7", "Vivado"], 368, 11.5)
     body += t(16, 226, SCAN_TITLE, 32, INK, "s") + words + t(16, y, "2 papers accepted", 13.5, GOLD) + t(16, y + 19, "IDCIoT 2027, ICMSS 2026", 12, MUTED) + tg
-    svg("build-scan-mobile.svg", 400, round(y + 34 + h + 18), body, SCAN_ALT, gap=10)
+    svg("build-scan-mobile.svg", 400, round(y + 34 + h + 18), body, SCAN_ALT, bg="#121a25", gap=13, border="#43536f")
 
 
 # ---------------------------------------------------------------- log
 
-LOG = [("Jul 2026, now", "Embedded and product intern", "Coovum (COO24 Technologies)", "Camera-based quality checks on Raspberry Pi, with Python APIs behind them.", GREEN),
-       ("Dec 2024", "Industrial exposure", "Chennai Port Trust", "Sensors, networks and automation in port operations.", BLUE),
-       ("Jun 2024", "Python developer intern", "VYTCDC Codenatives", "Data pipelines in pandas, and a similarity-scoring app in Streamlit.", GOLD),
-       ("2023 to 2027", "B.E. Electronics and Communication", "Saveetha Engineering College", "With a minor in Data Science.", COPPER)]
-LOG_ALT = "Log. " + " ".join(f"{a}: {b}, {c}. {d}" for a, b, c, d, _ in LOG)
+LOG = [("2023 to 2027", "B.E. in ECE", "Saveetha Engineering College", COPPER), ("Jun 2024", "Python developer intern", "VYTCDC Codenatives", GOLD),
+       ("Dec 2024", "Industrial exposure", "Chennai Port Trust", BLUE), ("Jul 2026, now", "Embedded product intern", "Coovum (COO24 Technologies)", GREEN)]
+LOG_ALT = "Log. " + " ".join(f"{a}: {b}, {c}." for a, b, c, _ in LOG)
 
 
 def log():
-    body = f'<path id="line" d="M196 44V{44+3*76}" stroke="#223040" stroke-width="2.5"/>'
-    for i, (when, role, where, what, c) in enumerate(LOG):
-        y = 48 + i * 76
-        body += f'<circle cx="196" cy="{y-5}" r="6" fill="{BG}" stroke="{c}" stroke-width="3"/>' + t(172, y, when, 13, MUTED, anchor="end")
-        body += t(222, y + 2, role, 23, INK, "s") + t(222, y + 22, where, 13, c) + t(222, y + 41, what, 12.5, MUTED)
-    svg("log.svg", 860, 336, body + packet("line", COPPER, 5, 0, 4), LOG_ALT)
+    body = '<path id="line" d="M0 28H860" stroke="#223040" stroke-width="2.4"/>'
+    for i, (when, role, where, c) in enumerate(LOG):
+        x = 30 + i * 207
+        body += f'<circle cx="{x+6}" cy="28" r="6" fill="{BG}" stroke="{c}" stroke-width="3"/>' + t(x, 57, when, 11, MUTED) + t(x, 80, role, 19, INK, "s") + t(x, 99, where, 11, c)
+    svg("log.svg", 860, 118, body + packet("line", COPPER, 6, 0, 3.6), LOG_ALT)
 
-    body, y = "", 40
-    for when, role, where, what, c in LOG:
-        words, n = para(40, y + 61, what, 344, 12.5)
-        body += f'<circle cx="18" cy="{y-5}" r="5.5" fill="{BG}" stroke="{c}" stroke-width="3"/>' + t(40, y, when, 12.5, MUTED) + t(40, y + 24, role, 22, INK, "s") + t(40, y + 43, where, 13, c) + words
-        last, y = y, y + 96 + (n - 1) * 19
-    body = f'<path id="line" d="M18 35V{last-5}" stroke="#223040" stroke-width="2.5"/>' + body + packet("line", COPPER, 5, 0, 4)
-    svg("log-mobile.svg", 400, y - 12, body, LOG_ALT)
+    body = '<path id="line" d="M24 0V254" stroke="#223040" stroke-width="2.4"/>'
+    for i, (when, role, where, c) in enumerate(reversed(LOG)):
+        y = 34 + i * 60
+        body += f'<circle cx="24" cy="{y-6}" r="5.5" fill="{BG}" stroke="{c}" stroke-width="3"/>' + t(46, y, role, 21, INK, "s") + t(380, y - 1, when, 11.5, MUTED, anchor="end") + t(46, y + 19, where, 12, c)
+    svg("log-mobile.svg", 400, 250, body + packet("line", COPPER, 5, 0, 3.6), LOG_ALT)
+
+
+# ---------------------------------------------------------------- bench
+
+# name, a few words, colour, icon drawn with strokes on a 24 px grid
+BENCH = {
+    "lifelink": ("LifeLink+", "volunteers meet NGOs", RED, "M12 20S3 14.5 3 8.5A4.6 4.6 0 0 1 12 7a4.6 4.6 0 0 1 9 1.5C21 14.5 12 20 12 20Z"),
+    "medical": ("Medical Records", "patients, staff roles", BLUE, "M6 4H18V21H6ZM9 4V2.5H15V4M12 9V16M8.5 12.5H15.5"),
+    "music": ("Music Player", "library and playlists", GOLD, "M9 18V5L20 3V16M9 18A3 3 0 1 1 3 18 3 3 0 0 1 9 18ZM20 16A3 3 0 1 1 14 16 3 3 0 0 1 20 16Z"),
+    "port": ("Port Detective", "who took port 8080?", GREEN, "M10 4A6 6 0 1 1 10 16 6 6 0 0 1 10 4ZM14.5 14.5 21 21M8 8.5V11.5M12 8.5V11.5"),
+    "arm": ("Embedded ARM", "LPC1768 in C", COPPER, "M7 7H17V17H7ZM10 3V7M14 3V7M10 17V21M14 17V21M3 10H7M3 14H7M17 10H21M17 14H21"),
+    "rtos": ("STM32 FreeRTOS", "queues, semaphores", BLUE, "M3 6H13M3 12H9M15 12H21M9 18H21M13 6V18"),
+    "air": ("Air Quality", "gas sensors on STM32", GREEN, "M3 9H14A3 3 0 1 0 11 6M3 13H19A3 3 0 1 1 16 16M3 17H10A2.5 2.5 0 1 1 7.5 19.5"),
+    "attendance": ("Attendance", "my first build, 2022", GOLD, "M5 3H19V21H5ZM8 8.5 9.5 10 12 7M14 8.5H16.5M8 14.5 9.5 16 12 13M14 14.5H16.5"),
+}
+
+
+def bench():
+    for key, (name, note, colour, icon) in BENCH.items():
+        body = (f'<rect width="46" height="56" fill="#07090d"/><path d="M46 0V56" stroke="{LINE2}" stroke-width="1.5"/>'
+                f'<path transform="translate(12 17) scale(.92)" d="{icon}" fill="none" stroke="{colour}" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>'
+                + t(57, 25, name, 17.5, INK, "s") + t(57, 43, note, 10.5, MUTED))
+        svg(f"bench-{key}.svg", 200, 56, body, f"{name}: {note}", bg="#121a25", radius=9, gap=9, side=5)
 
 
 # ---------------------------------------------------------------- road and buttons
@@ -378,22 +392,33 @@ def road():
     stars = "".join(f'<circle cx="{x}" cy="{y}" r="{r}" fill="#c3cad4" opacity="{o}"/>' for x, y, r, o in
                     ((60, 30, 1.2, .6), (140, 64, 1, .4), (230, 24, 1.4, .7), (330, 52, 1, .5), (430, 20, 1.2, .5), (520, 58, 1, .4), (610, 26, 1.3, .6), (800, 70, 1, .5)))
     hills = f'<path d="M0 118 90 84 170 106 270 70 370 104 480 78 590 108 700 82 790 104 860 90V140H0Z" fill="#0d131c"/>'
-    moon = f'<circle cx="742" cy="44" r="19" fill="#e9e2cf"/><circle cx="734" cy="38" r="17" fill="{BG}"/>'
+    moon = f'<circle cx="560" cy="72" r="15" fill="#e9e2cf"/><circle cx="554" cy="67" r="13.5" fill="{BG}"/>'
     dashes = "".join(f'<rect x="{i*72}" y="166" width="38" height="4" fill="#56647a"/>' for i in range(14))
     body = (f'{stars}{moon}{hills}<rect y="134" width="860" height="66" fill="#0e131b"/><path d="M0 134H860" stroke="{LINE2}" stroke-width="2"/>'
             f'<g>{dashes}<animateTransform attributeName="transform" type="translate" from="0 0" to="-72 0" dur=".7s" repeatCount="indefinite"/></g>'
             f'<defs><linearGradient id="beam"><stop stop-color="#fff6d8" stop-opacity=".5"/><stop offset="1" stop-color="#fff6d8" stop-opacity="0"/></linearGradient></defs>'
             f'<g><path d="M206 98 470 78V158L206 106Z" fill="url(#beam)"/><g transform="translate(102 156)">{bike()}</g><animateTransform attributeName="transform" type="translate" values="0 0;0 -1.5;0 0;0 1;0 0" dur=".6s" repeatCount="indefinite"/></g>')
     body += t(824, 112, "See you on the road.", 32, INK, "s", "end")
-    svg("road.svg", 860, 200, body, "A motorbike rides a night road with its headlight on. See you on the road.")
+    svg("road.svg", 860, 156, f'<g transform="translate(0 -38)">{body}</g>', "A motorbike rides a night road with its headlight on. See you on the road.")
 
 
-def button(name, text):
-    w = round(len(text) * 8.4 + 40)
-    svg(name, w, 40, f'<rect x="1" y="1" width="{w-2}" height="38" rx="19" fill="{CARD}" stroke="#56647a"/>' + t(w / 2, 25, text, 14, INK, anchor="middle"), text, radius=20)
+# Brand icons from Simple Icons (CC0), on a 24 px grid.
+ICONS = {
+    "linkedin": ("LinkedIn", "M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"),
+    "leetcode": ("LeetCode", "M13.483 0a1.374 1.374 0 0 0-.961.438L7.116 6.226l-3.854 4.126a5.266 5.266 0 0 0-1.209 2.104 5.35 5.35 0 0 0-.125.513 5.527 5.527 0 0 0 .062 2.362 5.83 5.83 0 0 0 .349 1.017 5.938 5.938 0 0 0 1.271 1.818l4.277 4.193.039.038c2.248 2.165 5.852 2.133 8.063-.074l2.396-2.392c.54-.54.54-1.414.003-1.955a1.378 1.378 0 0 0-1.951-.003l-2.396 2.392a3.021 3.021 0 0 1-4.205.038l-.02-.019-4.276-4.193c-.652-.64-.972-1.469-.948-2.263a2.68 2.68 0 0 1 .066-.523 2.545 2.545 0 0 1 .619-1.164L9.13 8.114c1.058-1.134 3.204-1.27 4.43-.278l3.501 2.831c.593.48 1.461.387 1.94-.207a1.384 1.384 0 0 0-.207-1.943l-3.5-2.831c-.8-.647-1.766-1.045-2.774-1.202l2.015-2.158A1.384 1.384 0 0 0 13.483 0zm-2.866 12.815a1.38 1.38 0 0 0-1.38 1.382 1.38 1.38 0 0 0 1.38 1.382H20.79a1.38 1.38 0 0 0 1.38-1.382 1.38 1.38 0 0 0-1.38-1.382z"),
+    "instagram": ("Instagram", "M12 0C8.74 0 8.333.015 7.053.072 5.775.132 4.905.333 4.14.63c-.789.306-1.459.717-2.126 1.384S.935 3.35.63 4.14C.333 4.905.131 5.775.072 7.053.012 8.333 0 8.74 0 12s.015 3.667.072 4.947c.06 1.277.261 2.148.558 2.913.306.788.717 1.459 1.384 2.126.667.666 1.336 1.079 2.126 1.384.766.296 1.636.499 2.913.558C8.333 23.988 8.74 24 12 24s3.667-.015 4.947-.072c1.277-.06 2.148-.262 2.913-.558.788-.306 1.459-.718 2.126-1.384.666-.667 1.079-1.335 1.384-2.126.296-.765.499-1.636.558-2.913.06-1.28.072-1.687.072-4.947s-.015-3.667-.072-4.947c-.06-1.277-.262-2.149-.558-2.913-.306-.789-.718-1.459-1.384-2.126C21.319 1.347 20.651.935 19.86.63c-.765-.297-1.636-.499-2.913-.558C15.667.012 15.26 0 12 0zm0 2.16c3.203 0 3.585.016 4.85.071 1.17.055 1.805.249 2.227.415.562.217.96.477 1.382.896.419.42.679.819.896 1.381.164.422.36 1.057.413 2.227.057 1.266.07 1.646.07 4.85s-.015 3.585-.074 4.85c-.061 1.17-.256 1.805-.421 2.227-.224.562-.479.96-.899 1.382-.419.419-.824.679-1.38.896-.42.164-1.065.36-2.235.413-1.274.057-1.649.07-4.859.07-3.211 0-3.586-.015-4.859-.074-1.171-.061-1.816-.256-2.236-.421-.569-.224-.96-.479-1.379-.899-.421-.419-.69-.824-.9-1.38-.165-.42-.359-1.065-.42-2.235-.045-1.26-.061-1.649-.061-4.844 0-3.196.016-3.586.061-4.861.061-1.17.255-1.814.42-2.234.21-.57.479-.96.9-1.381.419-.419.81-.689 1.379-.898.42-.166 1.051-.361 2.221-.421 1.275-.045 1.65-.06 4.859-.06l.045.03zm0 3.678c-3.405 0-6.162 2.76-6.162 6.162 0 3.405 2.76 6.162 6.162 6.162 3.405 0 6.162-2.76 6.162-6.162 0-3.405-2.76-6.162-6.162-6.162zM12 16c-2.21 0-4-1.79-4-4s1.79-4 4-4 4 1.79 4 4-1.79 4-4 4zm7.846-10.405c0 .795-.646 1.44-1.44 1.44-.795 0-1.44-.646-1.44-1.44 0-.794.646-1.439 1.44-1.439.793-.001 1.44.645 1.44 1.439z"),
+    "email": ("Email", "M2 4h20a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Zm.6 2.4v11.2h18.8V6.4L12 13.7Zm2.6 0L12 10.9l6.8-4.5Z"),
+}
+
+
+def buttons():
+    for key, (text, path) in ICONS.items():
+        w = round(len(text) * 8.4 + 62)
+        icon = f'<path transform="translate(18 11) scale(.75)" d="{path}" fill="{COPPER}" fill-rule="evenodd"/>'
+        svg(f"btn-{key}.svg", w, 40, icon + t(44, 25, text, 14, INK), text, bg=CARD, radius=20, side=0, border="#56647a")
 
 
 if __name__ == "__main__":
-    hero(); stack(); datasheet(); builds(); scan(); log(); road()
-    button("btn-linkedin.svg", "LinkedIn"); button("btn-email.svg", "Email"); button("btn-leetcode.svg", "LeetCode")
+    hero(); stack(); datasheet(); builds(); scan(); bench(); log(); road()
+    buttons()
     print("drew", len(list(ASSETS.glob("*.svg"))), "cards")
