@@ -220,15 +220,14 @@ def art_deepsafe():
 
 
 def art_scamshield():
-    body = (f'<rect x="28" y="10" width="112" height="176" rx="15" fill="{CARD}" stroke="#56647a" stroke-width="2"/><rect x="68" y="19" width="32" height="5" rx="2.5" fill="{LINE2}"/><rect x="38" y="36" width="92" height="64" rx="9" fill="#232b37"/>')
-    body += t(46, 54, "Your KYC", 11, INK) + t(46, 69, "is expiring", 11, INK) + t(46, 87, "bit.ly/kyc8", 11, BLUE)
-    body += f'<rect x="38" y="112" width="92" height="26" rx="7" fill="#2a0f16" stroke="{RED}"/>' + t(84, 129, "scam", 12, RED, anchor="middle")
-    for i, n in enumerate(("link", "sender", "file")):
-        y = 48 + i * 37
-        body += f'<path id="r{i}" d="M140 {y}H190" stroke="#223040" stroke-width="2.5"/>' + packet(f"r{i}", BLUE, 1.2, i * .4, 3)
-        body += f'<rect x="190" y="{y-14}" width="78" height="28" rx="5" fill="{CARD}" stroke="{LINE2}"/>' + t(229, y + 4, n, 12, TEXT, anchor="middle") + f'<path d="M268 {y}L306 85" stroke="#223040" stroke-width="2.5"/>'
-    body += f'<g transform="translate(340 85)"><path d="M0-42 34-28V4C34 26 17 40 0 48-17 40-34 26-34 4V-28Z" fill="#0f1d2a" stroke="{BLUE}" stroke-width="2.5">{pulse("stroke-opacity", "1;.35;1", 2)}</path><path d="M-13 3-3 13 15-8" fill="none" stroke="{GREEN}" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></g>'
-    return body
+    body = (f'<rect x="20" y="10" width="112" height="176" rx="15" fill="{CARD}" stroke="#56647a" stroke-width="2"/><rect x="60" y="19" width="32" height="5" rx="2.5" fill="{LINE2}"/><rect x="30" y="32" width="92" height="60" rx="9" fill="#232b37"/>')
+    body += t(38, 50, "Your KYC", 11, INK) + t(38, 65, "is expiring", 11, INK) + t(38, 82, "bit.ly/kyc8", 11, BLUE)
+    body += f'<rect x="30" y="100" width="92" height="24" rx="7" fill="#2a0f16" stroke="{RED}"/>' + t(76, 116, "scam", 12, RED, anchor="middle")
+    for i in range(3):
+        y = 40 + i * 28
+        body += f'<path id="r{i}" d="M132 {y}H160L186 68" stroke="#223040" stroke-width="2.5" fill="none"/>' + packet(f"r{i}", BLUE, 1.4, i * .45, 3.2)
+    return body + (f'<g transform="translate(222 66)"><path d="M0-42 34-28V4C34 26 17 40 0 48-17 40-34 26-34 4V-28Z" fill="#0f1d2a" stroke="{BLUE}" stroke-width="2.5">{pulse("stroke-opacity", "1;.35;1", 2)}</path>'
+                   f'<path d="M-13 3-3 13 15-8" fill="none" stroke="{GREEN}" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></g>')
 
 
 def art_agv():
@@ -237,7 +236,7 @@ def art_agv():
     body += (f'<g><g transform="translate(-19 -13)"><path d="M6-3h10M22-3h10M6 29h10M22 29h10" stroke="#8b98ac" stroke-width="5"/><rect width="38" height="26" rx="6" fill="{CARD}" stroke="{COPPER}" stroke-width="2.2"/><rect x="9" y="7" width="13" height="12" rx="2" fill="{BLUE}"/><path d="M33 5v16" stroke="{GOLD}" stroke-width="3"/></g>'
              '<animateMotion dur="8s" repeatCount="indefinite" rotate="auto" calcMode="linear" keyPoints="0;1;0" keyTimes="0;.5;1"><mpath href="#track"/></animateMotion></g>')
     body += f'<rect x="351" y="122" width="30" height="20" rx="3" fill="{CARD}" stroke="{GOLD}" stroke-width="2"/><path d="M351 142 361 122M361 142 371 122M371 142 381 122" stroke="{GOLD}" stroke-width="2"/>'
-    return body + label(16, 162, "red: cross", RED) + label(112, 162, "green: slow", GREEN) + label(384, 162, "15 cm: stop", TEXT, anchor="end")
+    return body
 
 
 def art_padhai():
@@ -261,35 +260,31 @@ def art_classroom():
     return body + f'<path d="M236 134H368" stroke="#1b2634" stroke-width="7" stroke-linecap="round"/><path d="M236 134H310" stroke="{COPPER}" stroke-width="7" stroke-linecap="round">{pulse("d", "M236 134H310;M236 134H350;M236 134H310", 3)}</path>'
 
 
+# title, art, the part of the art to show (x, y, width; height follows), one line, tech
 BUILDS = {
-    "pricepulse": ("PricePulse", art_pricepulse, ["AWS Glue", "Redshift", "PySpark", "React"],
-                   "Every bill from the till streams into a lakehouse on AWS, and competitor prices reprice the shelf."),
-    "deepsafe": ("DeepSafe", art_deepsafe, ["PYNQ-Z2", "Python", "Flask"],
-                 "Watches workers in manholes and tunnels. The FPGA reads the sensors; my Python side scores the risk. Team hackathon build."),
-    "scamshield": ("ScamShield", art_scamshield, ["Google ADK", "Gemini", "Android"],
-                   "Sends a suspicious message to three AI investigators at once, then gives one verdict. Still works offline."),
-    "agv": ("AGV Line Follower", art_agv, ["Arduino", "C++", "PID"],
-            "A robot that steers with PID, stops for obstacles and reads colour markers on the track."),
-    "padhai": ("PadhAI", art_padhai, ["FastAPI", "pgvector", "LangGraph"],
-               "Turns your own notes into a tutor that shows the page it got the answer from. Built with a teammate."),
-    "smartclassroom": ("Smart Classroom", art_classroom, ["MQTT", "scikit-learn", "Streamlit"],
-                       "Live classroom monitoring with fire-risk scoring, anomaly alerts and an air-quality forecast, on simulated sensors."),
+    "pricepulse": ("PricePulse", art_pricepulse, (104, 18, 292), "A retail lakehouse on AWS that reprices against competitors.", "AWS, Redshift, PySpark"),
+    "padhai": ("PadhAI", art_padhai, (82, 14, 314), "A tutor that answers from your notes and cites the page.", "FastAPI, pgvector, LangGraph"),
+    "scamshield": ("ScamShield", art_scamshield, (-8, 3, 296), "Three AI agents check a message, one clear verdict returns.", "Google ADK, Gemini, Android"),
+    "smartclassroom": ("Smart Classroom", art_classroom, (118, 18, 278), "Live fire-risk and air forecasts from simulated sensors.", "MQTT, scikit-learn, Streamlit"),
+    "deepsafe": ("DeepSafe", art_deepsafe, (96, 42, 294), "FPGA safety watch for workers in manholes. Team build.", "PYNQ-Z2, Python, Flask"),
+    "agv": ("AGV Line Follower", art_agv, (18, 4, 366), "A PID robot that stops for obstacles and reads colour markers.", "Arduino, C++, PID"),
 }
+CARD_W, ART_H = 278, 120
 
 
 def builds():
-    for key, (title, art, tech, text) in BUILDS.items():
-        words, _ = para(18, 243, text, 372, 12.5, TEXT)
-        tg, _ = tags(18, 300, tech, 372, 11.5)
-        dy = 4 if key == "scamshield" else 8
-        body = f'<rect width="410" height="192" fill="#080b10"/><g transform="translate(5 {dy})">{art()}</g><path d="M0 192H410" stroke="{LINE}"/>' + t(18, 221, title, 25, INK, "s") + words + tg
-        svg(f"build-{key}.svg", 410, 336, body, f"{title}. {text}", gap=10)
+    for key, (title, art, (x, y, w), text, tech) in BUILDS.items():
+        view = f'<svg width="{CARD_W}" height="{ART_H}" viewBox="{x} {y} {w} {round(w * ART_H / CARD_W, 1)}">{art()}</svg>'
+        words, n = para(14, 168, text, 252, 11.5, TEXT, 1.45)
+        assert n <= 2, f"{title}: the line is too long for the card"
+        body = f'<rect width="{CARD_W}" height="{ART_H}" fill="#080b10"/>{view}<path d="M0 {ART_H}H{CARD_W}" stroke="{LINE}"/>' + t(14, 147, title, 22, INK, "s") + words + t(14, 208, tech, 11, MUTED)
+        svg(f"build-{key}.svg", CARD_W, 222, body, f"{title}. {text} {tech}.", gap=8)
 
 
 SCAN_TITLE = "Secure Scan Chain"
-SCAN_TEXT = ("Chips have a hidden test port that can read or rewrite almost every flip-flop, including an AES key. "
-             "We attacked our own RISC-V and AES design through it, then built a lock that stops all four attacks for 58 LUTs.")
-SCAN_ALT = f"{SCAN_TITLE}. {SCAN_TEXT} Two papers accepted, IDCIoT 2027 and ICMSS 2026. With Madhavan R."
+SCAN_TEXT = ("We stole an AES key from our own RISC-V design through its hidden test port, "
+             "then built the lock that stops all four attacks.")
+SCAN_ALT = f"{SCAN_TITLE}. {SCAN_TEXT} Two papers accepted, IDCIoT 2027 and ICMSS 2026."
 
 
 def chain(x, y, n, step, size):
@@ -318,14 +313,14 @@ def zeros(x0, x1, y):
 
 
 def scan():
-    body = f'<rect width="860" height="170" fill="#080b10"/><path d="M36 76H180M680 76H824" stroke="#223040" stroke-width="2.5"/>'
-    body += chain(214, 56, 9, 48, 40) + padlock(190, 76) + padlock(664, 76) + attack(44, 152, 64) + zeros(690, 800, 64)
-    body += t(36, 110, "attacker writes", 12, RED) + t(824, 110, "attacker reads", 12, MUTED, anchor="end") + f'<path d="M0 170H860" stroke="{LINE}"/>'
-    body += t(36, 214, SCAN_TITLE, 34, INK, "s")
-    words, _ = para(36, 242, SCAN_TEXT, 500, 13, TEXT)
-    tg, _ = tags(580, 264, ["Verilog", "RISC-V", "AES-128", "Spartan-7", "Vivado"], 244, 11.5)
-    body += words + t(580, 214, "2 papers accepted", 14, GOLD) + t(580, 236, "IDCIoT 2027, ICMSS 2026", 12, MUTED) + t(580, 254, "with Madhavan R", 12, MUTED) + tg
-    svg("build-scan.svg", 860, 336, body, SCAN_ALT, gap=10)
+    tech = ["Verilog", "RISC-V", "AES-128", "Spartan-7", "Vivado"]
+    words, _ = para(30, 78, SCAN_TEXT, 372, 12.5, TEXT)
+    tg, _ = tags(30, 154, tech, 400, 11)
+    body = f'<rect x="434" width="426" height="192" fill="#080b10"/><path d="M434 0V192" stroke="{LINE}"/>' + t(30, 48, SCAN_TITLE, 31, INK, "s") + words
+    body += t(30, 141, "2 papers accepted: IDCIoT 2027, ICMSS 2026", 12, GOLD) + tg
+    body += '<g transform="translate(447 2)"><path d="M10 76H84M316 76H390" stroke="#223040" stroke-width="2.5"/>' + chain(112, 60, 5, 37, 32) + padlock(92, 78) + padlock(308, 78)
+    body += attack(8, 62, 64) + zeros(328, 378, 64) + t(8, 152, "attacker writes", 12, RED) + t(392, 152, "attacker reads", 12, MUTED, anchor="end") + "</g>"
+    svg("build-scan.svg", 860, 192, body, SCAN_ALT, gap=8)
 
     body = '<rect width="400" height="186" fill="#080b10"/><path d="M10 76H84M316 76H390" stroke="#223040" stroke-width="2.5"/>'
     body += chain(112, 60, 5, 37, 32) + padlock(92, 78) + padlock(308, 78) + attack(8, 62, 64) + zeros(328, 378, 64)
@@ -333,7 +328,7 @@ def scan():
     words, n = para(16, 254, SCAN_TEXT, 368, 12.5, TEXT)
     y = 254 + n * 18.75 + 8
     tg, h = tags(16, y + 34, ["Verilog", "RISC-V", "AES-128", "Spartan-7", "Vivado"], 368, 11.5)
-    body += t(16, 226, SCAN_TITLE, 32, INK, "s") + words + t(16, y, "2 papers accepted", 13.5, GOLD) + t(16, y + 19, "IDCIoT 2027, ICMSS 2026, with Madhavan R", 12, MUTED) + tg
+    body += t(16, 226, SCAN_TITLE, 32, INK, "s") + words + t(16, y, "2 papers accepted", 13.5, GOLD) + t(16, y + 19, "IDCIoT 2027, ICMSS 2026", 12, MUTED) + tg
     svg("build-scan-mobile.svg", 400, round(y + 34 + h + 18), body, SCAN_ALT, gap=10)
 
 

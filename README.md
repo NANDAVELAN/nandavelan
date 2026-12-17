@@ -57,18 +57,33 @@ Right now I'm an embedded and product intern at **Coovum**, building camera-base
 <a href="https://github.com/NANDAVELAN/secure-scan-chain">
 <picture>
   <source media="(max-width: 640px)" srcset="./assets/build-scan-mobile.svg">
-  <img src="./assets/build-scan.svg" width="100%" alt="Secure Scan Chain. We attacked our own RISC-V and AES design through its test port, then built a lock that stops all four attacks for 58 LUTs. Two papers accepted, IDCIoT 2027 and ICMSS 2026.">
+  <img src="./assets/build-scan.svg" width="100%" alt="Secure Scan Chain. We stole an AES key from our own RISC-V design through its hidden test port, then built the lock that stops all four attacks. Two papers accepted, IDCIoT 2027 and ICMSS 2026.">
 </picture>
 </a>
 
 <p align="center">
-  <a href="https://github.com/NANDAVELAN/pricepulse"><img src="./assets/build-pricepulse.svg" width="416" alt="PricePulse. Every bill from the till streams into a lakehouse on AWS, and competitor prices reprice the shelf."></a>
-  <a href="https://github.com/NANDAVELAN/PadhAi"><img src="./assets/build-padhai.svg" width="416" alt="PadhAI. Turns your own notes into a tutor that shows the page it got the answer from. Built with a teammate."></a>
-  <a href="https://github.com/NANDAVELAN/scamshield"><img src="./assets/build-scamshield.svg" width="416" alt="ScamShield. Sends a suspicious message to three AI investigators at once, then gives one verdict. Still works offline."></a>
-  <a href="https://github.com/NANDAVELAN/smartclassroom"><img src="./assets/build-smartclassroom.svg" width="416" alt="Smart Classroom. Live classroom monitoring with fire-risk scoring, anomaly alerts and an air-quality forecast, on simulated sensors."></a>
-  <a href="https://github.com/NANDAVELAN/deepsafe-edge-pipeline"><img src="./assets/build-deepsafe.svg" width="416" alt="DeepSafe. Watches workers in manholes and tunnels. The FPGA reads the sensors; my Python side scores the risk. Team hackathon build."></a>
-  <a href="https://github.com/NANDAVELAN/agv-line-follower"><img src="./assets/build-agv.svg" width="416" alt="AGV Line Follower. A robot that steers with PID, stops for obstacles and reads colour markers on the track."></a>
+  <a href="https://github.com/NANDAVELAN/pricepulse"><img src="./assets/build-pricepulse.svg" width="276" alt="PricePulse. A retail lakehouse on AWS that reprices against competitors."></a>
+  <a href="https://github.com/NANDAVELAN/PadhAi"><img src="./assets/build-padhai.svg" width="276" alt="PadhAI. A tutor that answers from your notes and cites the page."></a>
+  <a href="https://github.com/NANDAVELAN/scamshield"><img src="./assets/build-scamshield.svg" width="276" alt="ScamShield. Three AI agents check a message, one clear verdict returns."></a>
+  <a href="https://github.com/NANDAVELAN/smartclassroom"><img src="./assets/build-smartclassroom.svg" width="276" alt="Smart Classroom. Live fire-risk and air forecasts from simulated sensors."></a>
+  <a href="https://github.com/NANDAVELAN/deepsafe-edge-pipeline"><img src="./assets/build-deepsafe.svg" width="276" alt="DeepSafe. FPGA safety watch for workers in manholes. Team build."></a>
+  <a href="https://github.com/NANDAVELAN/agv-line-follower"><img src="./assets/build-agv.svg" width="276" alt="AGV Line Follower. A PID robot that stops for obstacles and reads colour markers."></a>
 </p>
+
+<details>
+<summary><sub>Read as text</sub></summary>
+
+| Project | What it does |
+|:--|:--|
+| [Secure Scan Chain](https://github.com/NANDAVELAN/secure-scan-chain) | Blocks scan-chain read and write attacks on an AES-128 coprocessor beside a RISC-V core, for 58 LUTs. Two papers accepted. |
+| [PricePulse](https://github.com/NANDAVELAN/pricepulse) | Every bill from the till streams into a lakehouse on AWS, and competitor prices reprice the shelf. |
+| [PadhAI](https://github.com/NANDAVELAN/PadhAi) | Turns your own notes into a tutor that shows the page it got the answer from. |
+| [ScamShield](https://github.com/NANDAVELAN/scamshield) | Sends a suspicious message to three AI investigators at once, then gives one verdict. Still works offline. |
+| [Smart Classroom](https://github.com/NANDAVELAN/smartclassroom) | Fire-risk scoring, anomaly alerts and an air-quality forecast, on simulated sensors. |
+| [DeepSafe](https://github.com/NANDAVELAN/deepsafe-edge-pipeline) | Watches workers in manholes and tunnels. The FPGA reads the sensors; my Python side scores the risk. Team hackathon build. |
+| [AGV Line Follower](https://github.com/NANDAVELAN/agv-line-follower) | Steers with PID, stops for obstacles and reads colour markers on the track. |
+
+</details>
 
 More on the bench: [LifeLink+](https://github.com/NANDAVELAN/lifelink-plus) · [Medical Records](https://github.com/NANDAVELAN/medical-records) · [Music Player](https://github.com/NANDAVELAN/music-player) · [Port Detective](https://github.com/NANDAVELAN/portdetect) · [Embedded ARM Programs](https://github.com/NANDAVELAN/embedded-arm-programs) · [STM32 FreeRTOS](https://github.com/NANDAVELAN/stm32-freertos-projects) · [Air Quality Monitor](https://github.com/NANDAVELAN/AQI)
 
