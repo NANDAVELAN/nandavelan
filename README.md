@@ -57,7 +57,7 @@ Right now I'm an embedded and product intern at **Coovum**, building camera-base
 <a href="https://github.com/NANDAVELAN/secure-scan-chain">
 <picture>
   <source media="(max-width: 640px)" srcset="./assets/build-scan-mobile.svg">
-  <img src="./assets/build-scan.svg" width="100%" alt="Secure Scan Chain. We attacked our own RISC-V and AES design through its test port, then built a lock that stops all four attacks for 58 LUTs. Two papers accepted, IDCIoT 2027 and ICMSS 2026. With Madhavan R.">
+  <img src="./assets/build-scan.svg" width="100%" alt="Secure Scan Chain. We attacked our own RISC-V and AES design through its test port, then built a lock that stops all four attacks for 58 LUTs. Two papers accepted, IDCIoT 2027 and ICMSS 2026.">
 </picture>
 </a>
 
