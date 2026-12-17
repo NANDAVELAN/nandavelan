@@ -1,221 +1,125 @@
-
-<div align="center">
-
-<img src="https://github.com/user-attachments/assets/f0571b8d-bb14-486c-84e2-299a2741167e" width="100%" alt="Nandavelan S P S - Embedded, AI/ML, FPGA, VLSI, Cloud, Data Engineering" />
-
-<a href="https://github.com/NANDAVELAN">
-  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=22&duration=3000&pause=800&color=00F5D4&center=true&vCenter=true&width=700&lines=Hey+there%2C+I'm+Nandy+%F0%9F%91%8B;I+build+intelligent+systems+end+to+end;From+sensors+and+silicon+to+cloud+and+dashboards;Edge+AI+%C2%B7+IoT+%C2%B7+FPGA+%C2%B7+Full-Stack" alt="Typing SVG" />
-</a>
-
-<br/>
-
-
-
-
----
-
-## 🚀 About Me
-
-<div align="center">
-
-<i>"Somewhere between a sensor reading and a dashboard, there's a system waiting to be built, and I like building all of it."</i>
-
-<br/><br/>
-
-<img src="https://github.com/user-attachments/assets/982ea359-bcca-483f-a35e-695407f635c1" width="180" alt="script kitty coder cat" />
-
-</div>
-
-<br/>
-
-Hii ! I'm **Nandavelan S P S**, but most people call me **Nandy**. I'm a final-year **Electronics and Communication Engineering** student at **Saveetha Engineering College**, Chennai, pursuing a **Minor in Data Science**. I started out fascinated by how a tiny circuit can sense the world, and that curiosity slowly pulled me up the stack: from hardware and firmware, to backends and cloud, to AI models that make sense of the data.
-
-Today I work as an intern at **Coovum (COO24 Technologies)**, an early-stage IoT and embedded startup, where I build full-scale applications with Python backends, Node.js frontends, and **Raspberry Pi and OpenCV** edge AI devices for quality inspection. Outside work, I love building things end to end: an **FPGA-based safety co-processor**, an **STM32 monitoring system**, and **RAG-powered learning tools**.
-
-I'm currently diving deeper into **cloud and data engineering**, the **VLSI design flow**, and **agentic AI**, because I believe the best engineers can follow a signal from the sensor all the way to the screen. I learn by building, breaking things, and fixing them again.
-
-*Open to internships, collaborations, and projects in edge AI, embedded systems, FPGA/VLSI, and cloud data engineering.*
-
-<div align="right">
-
-
-</div>
-
----
-
-## 💻 Tech Stack
-
-**🧑‍💻 Languages**<br/>
-![C](https://img.shields.io/badge/C-00599C?style=for-the-badge&logo=c&logoColor=white)
-![C++](https://img.shields.io/badge/C++-00599C?style=for-the-badge&logo=cplusplus&logoColor=white)
-![Python](https://img.shields.io/badge/Python-3670A0?style=for-the-badge&logo=python&logoColor=ffdd54)
-![Java](https://img.shields.io/badge/Java-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)
-![TypeScript](https://img.shields.io/badge/TypeScript-007ACC?style=for-the-badge&logo=typescript&logoColor=white)
-![Rust](https://img.shields.io/badge/Rust-000000?style=for-the-badge&logo=rust&logoColor=white)
-![Bash](https://img.shields.io/badge/Bash-121011?style=for-the-badge&logo=gnubash&logoColor=white)
-
-**🔌 Embedded & IoT**<br/>
-![Raspberry Pi](https://img.shields.io/badge/Raspberry_Pi-C51A4A?style=for-the-badge&logo=raspberrypi&logoColor=white)
-![STM32](https://img.shields.io/badge/STM32-03234B?style=for-the-badge&logo=stmicroelectronics&logoColor=white)
-![ESP32](https://img.shields.io/badge/ESP32-E7352C?style=for-the-badge&logo=espressif&logoColor=white)
-![FreeRTOS](https://img.shields.io/badge/FreeRTOS-4EA94B?style=for-the-badge)
-![MQTT](https://img.shields.io/badge/MQTT-3C5280?style=for-the-badge&logo=eclipsemosquitto&logoColor=white)
-
-**⚡ FPGA & VLSI**<br/>
-![Verilog](https://img.shields.io/badge/Verilog-14354C?style=for-the-badge)
-![SystemVerilog](https://img.shields.io/badge/SystemVerilog-1F4E79?style=for-the-badge)
-![PYNQ](https://img.shields.io/badge/PYNQ--Z2-FF6F00?style=for-the-badge)
-
-**🤖 AI / ML & Computer Vision**<br/>
-![TensorFlow](https://img.shields.io/badge/TensorFlow-FF6F00?style=for-the-badge&logo=tensorflow&logoColor=white)
-![PyTorch](https://img.shields.io/badge/PyTorch-EE4C2C?style=for-the-badge&logo=pytorch&logoColor=white)
-![Keras](https://img.shields.io/badge/Keras-D00000?style=for-the-badge&logo=keras&logoColor=white)
-![scikit-learn](https://img.shields.io/badge/scikit--learn-F7931E?style=for-the-badge&logo=scikitlearn&logoColor=white)
-![OpenCV](https://img.shields.io/badge/OpenCV-5C3EE8?style=for-the-badge&logo=opencv&logoColor=white)
-![NumPy](https://img.shields.io/badge/NumPy-013243?style=for-the-badge&logo=numpy&logoColor=white)
-![Pandas](https://img.shields.io/badge/Pandas-150458?style=for-the-badge&logo=pandas&logoColor=white)
-
-**🌐 Frontend & Backend**<br/>
-![React](https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
-![Angular](https://img.shields.io/badge/Angular-DD0031?style=for-the-badge&logo=angular&logoColor=white)
-![Node.js](https://img.shields.io/badge/Node.js-6DA55F?style=for-the-badge&logo=nodedotjs&logoColor=white)
-![Flask](https://img.shields.io/badge/Flask-000000?style=for-the-badge&logo=flask&logoColor=white)
-![Django](https://img.shields.io/badge/Django-092E20?style=for-the-badge&logo=django&logoColor=white)
-![Streamlit](https://img.shields.io/badge/Streamlit-FE4B4B?style=for-the-badge&logo=streamlit&logoColor=white)
-
-**☁️ Cloud & DevOps**<br/>
-![AWS](https://img.shields.io/badge/AWS-FF9900?style=for-the-badge&logo=amazonaws&logoColor=white)
-![Azure](https://img.shields.io/badge/Azure-0072C6?style=for-the-badge&logo=microsoftazure&logoColor=white)
-![Google Cloud](https://img.shields.io/badge/Google_Cloud-4285F4?style=for-the-badge&logo=googlecloud&logoColor=white)
-![Docker](https://img.shields.io/badge/Docker-0db7ed?style=for-the-badge&logo=docker&logoColor=white)
-![Kubernetes](https://img.shields.io/badge/Kubernetes-326CE5?style=for-the-badge&logo=kubernetes&logoColor=white)
-![Terraform](https://img.shields.io/badge/Terraform-5835CC?style=for-the-badge&logo=terraform&logoColor=white)
-![GitHub Actions](https://img.shields.io/badge/GitHub_Actions-2671E5?style=for-the-badge&logo=githubactions&logoColor=white)
-
-**🗄️ Data Engineering & Databases**<br/>
-![Apache Spark](https://img.shields.io/badge/Apache_Spark-FDEE21?style=for-the-badge&logo=apachespark&logoColor=black)
-![PostgreSQL](https://img.shields.io/badge/PostgreSQL-316192?style=for-the-badge&logo=postgresql&logoColor=white)
-![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=for-the-badge&logo=mysql&logoColor=white)
-![MongoDB](https://img.shields.io/badge/MongoDB-4EA94B?style=for-the-badge&logo=mongodb&logoColor=white)
-![Redis](https://img.shields.io/badge/Redis-DD0031?style=for-the-badge&logo=redis&logoColor=white)
-![Power BI](https://img.shields.io/badge/Power_BI-F2C811?style=for-the-badge&logo=powerbi&logoColor=black)
-![Grafana](https://img.shields.io/badge/Grafana-F46800?style=for-the-badge&logo=grafana&logoColor=white)
-
-**🧰 Tools**<br/>
-![Git](https://img.shields.io/badge/Git-F05033?style=for-the-badge&logo=git&logoColor=white)
-![GitHub](https://img.shields.io/badge/GitHub-121011?style=for-the-badge&logo=github&logoColor=white)
-![Postman](https://img.shields.io/badge/Postman-FF6C37?style=for-the-badge&logo=postman&logoColor=white)
-![LaTeX](https://img.shields.io/badge/LaTeX-008080?style=for-the-badge&logo=latex&logoColor=white)
-![Canva](https://img.shields.io/badge/Canva-00C4CC?style=for-the-badge&logo=canva&logoColor=white)
-
----
-
-
-## 🛠️ Featured Projects
-
-| Project | What it does | Built with |
-|---|---|---|
-| [PricePulse](https://github.com/NANDAVELAN/pricepulse) | Retail pricing and sales analytics, from raw files to a store console | AWS Glue, Redshift, Lambda, FastAPI, React |
-| [ScamShield](https://github.com/NANDAVELAN/scamshield) | Checks suspicious messages with parallel AI agents and safety guardrails | Python, Google ADK, Android |
-| [PadhAI](https://github.com/NANDAVELAN/PadhAi) | Turns a student's own notes into a tutor with citations, quizzes and flashcards (team project, in development) | FastAPI, pgvector, React |
-| [Port Detective](https://github.com/NANDAVELAN/portdetect) | Finds which process or Docker container is using a port | Python CLI |
-| [LifeLink+](https://github.com/NANDAVELAN/lifelink-plus) | Connects volunteers, NGOs and admins, with AI case triage and campaign writing | React, Express, Firebase, Gemini |
-| [Medical Records](https://github.com/NANDAVELAN/medical-records) | Patient records desktop app with sign-in and admin, doctor and receptionist roles | Python, Tkinter, MySQL |
-| [Music Player](https://github.com/NANDAVELAN/music-player) | Desktop player with a song library, playlists, search and album art | Python, Tkinter, pygame, SQLite |
-
-**Embedded and IoT**
-
-| Project | What it does | Built with |
-|---|---|---|
-| [AGV Line Follower](https://github.com/NANDAVELAN/agv-line-follower) | PID line-following robot that stops for obstacles and reacts to colour markers | Arduino Uno, C++, L298N, TCS3200 |
-| [Smart Classroom](https://github.com/NANDAVELAN/smartclassroom) | MQTT monitoring with fire risk, anomaly detection and AQI forecasting on simulated sensor data | Arduino, MQTT, scikit-learn, Streamlit |
-| [STM32 FreeRTOS Projects](https://github.com/NANDAVELAN/stm32-freertos-projects) | Queues, semaphores and task control, one idea per project | STM32, FreeRTOS, C |
-| [Air Quality Monitor](https://github.com/NANDAVELAN/AQI) | Combines two gas sensors into one air quality score | STM32, ADC with DMA, C |
-| [Embedded ARM Programs](https://github.com/NANDAVELAN/embedded-arm-programs) | ADC, DAC, PWM, RTC, UART, I²C EEPROM, interrupts and stepper motor on an ARM Cortex-M3 | LPC1768, Keil, C |
-| [DeepSafe](https://github.com/NANDAVELAN/deepsafe-edge-pipeline) | Safety monitoring for confined-space workers: anomaly detection, risk scoring and a live dashboard. Team hackathon project; the FPGA side is in the [team repo](https://github.com/omsharma-18/RoboChipX-Hackathon---Team-Hazard-Hunters) | PYNQ-Z2, Python, Flask |
-
----
-
-## 📈 Currently Exploring
-
-<img align="right" src="assets/laid-back.gif" width="200" />
-
-- ☁️ Cloud & data engineering pipelines
-- ⚡ FPGA and the VLSI design flow
-- 🤖 Agentic AI systems and Machine Learning
-- 🧩 Problem solving on LeetCode and DSA
-
-<br clear="right"/>
-
----
-
-## 📊 GitHub Stats
-
-<div align="center">
-
-<!-- <img src="https://github-readme-stats.vercel.app/api?username=NANDAVELAN&show_icons=true&theme=tokyonight&border_radius=10&hide_border=true&include_all_commits=true&count_private=true" height="170" />
-<img src="https://github-readme-stats.vercel.app/api/top-langs/?username=NANDAVELAN&layout=compact&theme=tokyonight&border_radius=10&hide_border=true" height="170" /> -->
-
-<img src="https://streak-stats.demolab.com/?user=NANDAVELAN&theme=tokyonight&hide_border=true&border_radius=10" />
-
-<!-- <img src="https://github-readme-activity-graph.vercel.app/graph?username=NANDAVELAN&theme=tokyo-night&hide_border=true&radius=10&area=true" width="100%" /> -->
-
-</div>
-
----
-
-## 🧠 LeetCode Stats
-
-<div align="center">
-
-<!-- Replace YOUR_LEETCODE_USERNAME in both places below -->
-<a href="https://leetcode.com/u/nandy_13/">
-  <img src="https://leetcard.jacoblin.cool/nandy_13?theme=dark&font=Fira%20Code&ext=heatmap" alt="LeetCode Stats" width="70%" />
-</a>
-
-<br/><br/>
-<img src="assets/debugging.gif" width="180" />
-
-</div>
-
----
-
-## 💬 Quotes I Code By
-
-> *"Talk is cheap. Show me the code."*
-> **Linus Torvalds**
-
-> *"First, solve the problem. Then, write the code."*
-> **John Johnson**
-
----
-
-## 🤝 Let's Connect
-
-<div align="center">
-
-<img src="assets/cat-busy.gif" width="140" />
-
-<br/>
-
-Open to **internships, collaborations, and interesting engineering projects**.
-
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/nandavelan-sps)
-[![Email](https://img.shields.io/badge/Email-Say%20Hello-D14836?style=for-the-badge&logo=gmail&logoColor=white)](mailto:nandavelansps@gmail.com)
-[![Instagram](https://img.shields.io/badge/Instagram-Follow-E4405F?style=for-the-badge&logo=instagram&logoColor=white)](https://instagram.com/nanda_velan)
-
-<br/>
-
-![Profile views](https://komarev.com/ghpvc/?username=NANDAVELAN&style=for-the-badge&color=00f5d4)
-
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:2c5364,100:0f2027&height=120&section=footer" width="100%" />
-
-</div>
-
+<!-- The cards in assets/ are drawn by scripts/build.py (fixed ones) and scripts/live.py (redrawn daily by .github/workflows/cards.yml). Edit the words there, not in the SVGs. -->
+
+<picture>
+  <source media="(max-width: 640px)" srcset="./assets/hero-mobile.svg">
+  <img src="./assets/hero.svg" width="100%" alt="Nandavelan S P S. From sensors and silicon to AI, cloud and dashboards. A live sensor signal runs through an FPGA and an embedded IoT board into Bronze, Silver and Gold data layers, and out as AI and analytics.">
+</picture>
 
 <p align="center">
-  <strong>Built with ❤️ by NANDAVELAN</strong><br>
-  <a href="https://www.linkedin.com/in/nandavelan/">LinkedIn</a>
-  ·
-  <a href="https://x.com/nandavelan sps">Twitter</a>
+  <a href="#stack"><kbd>stack</kbd></a>
+  <a href="#datasheet"><kbd>datasheet</kbd></a>
+  <a href="#builds"><kbd>builds</kbd></a>
+  <a href="#log"><kbd>log</kbd></a>
+  <a href="#race-day"><kbd>race day</kbd></a>
+  <a href="#contact"><kbd>contact</kbd></a>
 </p>
+
+I'm Nandavelan, Nandy to most people. I study electronics and minor in data science, so I get to work on every layer: I design the chip, read the signal, write the firmware, build the app, move the data, and train the model that explains it.
+
+Right now I'm an embedded and product intern at **Coovum**, building camera-based quality checks on Raspberry Pi. I'm looking for roles in cloud data engineering, embedded systems and ML, and I'm happiest where they overlap.
+
+<a id="stack"></a>
+
+### 01 &nbsp;stack
+
+<picture>
+  <source media="(max-width: 640px)" srcset="./assets/stack-mobile.svg">
+  <img src="./assets/stack.svg" width="100%" alt="Stack, layer by layer: chips, devices, apps, data and cloud, AI and analytics. Full list in the text below.">
+</picture>
+
+<details>
+<summary><sub>Read as text</sub></summary>
+
+| Layer | Tools |
+|:--|:--|
+| **Chips** | RTL in Verilog, RISC-V SoC, secure scan design, Zynq and Spartan-7 FPGAs, PYNQ, Vivado, Cadence |
+| **Devices** | Embedded C, FreeRTOS, STM32, ESP32, LPC1768, Arduino, MQTT and IoT, PID control |
+| **Apps** | FastAPI, React, Express, Firebase, Android, Streamlit |
+| **Data and cloud** | PySpark, Databricks, BigQuery, Redshift, AWS Glue, lakehouse ETL, event streaming, on AWS, Azure and Google Cloud |
+| **AI and analytics** | AI agents, agent harness, guardrails, LLM evals, hybrid RAG, LangGraph, Google ADK, Gemini, scikit-learn, OpenCV, anomaly detection, forecasting |
+| **Languages** | C, C++, Python, Java, SQL, Verilog, TypeScript |
+
+</details>
+
+<a id="datasheet"></a>
+
+### 02 &nbsp;datasheet
+
+<picture>
+  <source media="(max-width: 640px)" srcset="./assets/datasheet-mobile.svg">
+  <img src="./assets/datasheet.svg" width="100%" alt="Datasheet for NDV-2027, drawn as a chip. CGPA 8.6 out of 10, 2 papers accepted, 15+ public projects, 2 internships, AWS Cloud Practitioner, 4 of 4 scan attacks blocked. Note: performance degrades if CHAI is not applied to pin 4.">
+</picture>
+
+<a id="builds"></a>
+
+### 03 &nbsp;builds
+
+<a href="https://github.com/NANDAVELAN/secure-scan-chain">
+<picture>
+  <source media="(max-width: 640px)" srcset="./assets/build-scan-mobile.svg">
+  <img src="./assets/build-scan.svg" width="100%" alt="Secure Scan Chain. We attacked our own RISC-V and AES design through its test port, then built a lock that stops all four attacks for 58 LUTs. Two papers accepted, IDCIoT 2027 and ICMSS 2026. With Madhavan R.">
+</picture>
+</a>
+
+<p align="center">
+  <a href="https://github.com/NANDAVELAN/pricepulse"><img src="./assets/build-pricepulse.svg" width="416" alt="PricePulse. Every bill from the till streams into a lakehouse on AWS, and competitor prices reprice the shelf."></a>
+  <a href="https://github.com/NANDAVELAN/PadhAi"><img src="./assets/build-padhai.svg" width="416" alt="PadhAI. Turns your own notes into a tutor that shows the page it got the answer from. Built with a teammate."></a>
+  <a href="https://github.com/NANDAVELAN/scamshield"><img src="./assets/build-scamshield.svg" width="416" alt="ScamShield. Sends a suspicious message to three AI investigators at once, then gives one verdict. Still works offline."></a>
+  <a href="https://github.com/NANDAVELAN/smartclassroom"><img src="./assets/build-smartclassroom.svg" width="416" alt="Smart Classroom. Live classroom monitoring with fire-risk scoring, anomaly alerts and an air-quality forecast, on simulated sensors."></a>
+  <a href="https://github.com/NANDAVELAN/deepsafe-edge-pipeline"><img src="./assets/build-deepsafe.svg" width="416" alt="DeepSafe. Watches workers in manholes and tunnels. The FPGA reads the sensors; my Python side scores the risk. Team hackathon build."></a>
+  <a href="https://github.com/NANDAVELAN/agv-line-follower"><img src="./assets/build-agv.svg" width="416" alt="AGV Line Follower. A robot that steers with PID, stops for obstacles and reads colour markers on the track."></a>
+</p>
+
+More on the bench: [LifeLink+](https://github.com/NANDAVELAN/lifelink-plus) · [Medical Records](https://github.com/NANDAVELAN/medical-records) · [Music Player](https://github.com/NANDAVELAN/music-player) · [Port Detective](https://github.com/NANDAVELAN/portdetect) · [Embedded ARM Programs](https://github.com/NANDAVELAN/embedded-arm-programs) · [STM32 FreeRTOS](https://github.com/NANDAVELAN/stm32-freertos-projects) · [Air Quality Monitor](https://github.com/NANDAVELAN/AQI)
+
+<a id="log"></a>
+
+### 04 &nbsp;log
+
+<picture>
+  <source media="(max-width: 640px)" srcset="./assets/log-mobile.svg">
+  <img src="./assets/log.svg" width="100%" alt="Timeline of internships and education. Full list in the text below.">
+</picture>
+
+<details>
+<summary><sub>Read as text</sub></summary>
+
+| When | What |
+|:--|:--|
+| Jul 2026, now | **Embedded Systems and Product Development Intern**, Coovum (COO24 Technologies). Camera-based quality checks on Raspberry Pi, with Python APIs behind them. |
+| Dec 2024 to Jan 2025 | **Industrial exposure**, Chennai Port Trust. Sensors, networks and automation in port operations. |
+| Jun to Jul 2024 | **Python Developer Intern**, VYTCDC Codenatives. Data pipelines in pandas, and a similarity-scoring app in Streamlit. |
+| 2023 to 2027 | **B.E. Electronics and Communication Engineering**, Saveetha Engineering College, with a minor in Data Science. CGPA 8.6. |
+
+</details>
+
+<a id="race-day"></a>
+
+### 05 &nbsp;race day
+
+Formula 1 is sensors, telemetry and split-second analytics at 300 km/h, so naturally I'm a fan. The car drives my real GitHub year, redrawn every day.
+
+<picture>
+  <source media="(max-width: 640px)" srcset="./assets/race-mobile.svg">
+  <img src="./assets/race.svg" width="100%" alt="A small race car laps my GitHub contribution grid and clears each day it drives over.">
+</picture>
+<picture>
+  <source media="(max-width: 640px)" srcset="./assets/telemetry-mobile.svg">
+  <img src="./assets/telemetry.svg" width="100%" alt="Weekly GitHub contributions drawn as a speed trace, and LeetCode problems solved shown as soft, medium and hard tyres.">
+</picture>
+
+<a id="contact"></a>
+
+### 06 &nbsp;contact
+
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/982ea359-bcca-483f-a35e-695407f635c1" width="170" alt="A black cat in a hacker den, typing furiously on a laptop">
+</p>
+
+<p align="center">
+  <a href="https://www.linkedin.com/in/nandavelan-sps"><img src="./assets/btn-linkedin.svg" height="40" alt="LinkedIn"></a>
+  <a href="mailto:nandavelansps@gmail.com"><img src="./assets/btn-email.svg" height="40" alt="Email"></a>
+  <a href="https://leetcode.com/u/nandy_13/"><img src="./assets/btn-leetcode.svg" height="40" alt="LeetCode"></a>
+</p>
+
+<img src="./assets/road.svg" width="100%" alt="A motorbike rides a night road with its headlight on. See you on the road.">
