@@ -6,6 +6,7 @@
 </picture>
 
 <p align="center">
+  <a href="#about"><kbd>about</kbd></a>
   <a href="#stack"><kbd>stack</kbd></a>
   <a href="#datasheet"><kbd>datasheet</kbd></a>
   <a href="#builds"><kbd>builds</kbd></a>
@@ -14,9 +15,24 @@
   <a href="#contact"><kbd>contact</kbd></a>
 </p>
 
-I'm Nandavelan, Nandy to most people. I study electronics and minor in data science, so I get to work on every layer: I design the chip, read the signal, write the firmware, build the app, move the data, and train the model that explains it.
+<a id="about"></a>
 
-Right now I'm an embedded and product intern at **Coovum**, building camera-based quality checks on Raspberry Pi. I'm looking for roles in cloud data engineering, embedded systems and ML, and I'm happiest where they overlap.
+### 00 &nbsp;about me
+
+<img src="./assets/about.svg" align="right" width="350" alt="Nandavelan at a desk at night, seen from behind, with an oscilloscope, an FPGA board, dashboards, chai, a bike helmet and a race car on the shelf, and a black cat in the window.">
+
+I'm **Nandavelan**, Nandy to most people. Final-year electronics with a minor in data science, in Chennai.
+
+**The bigger picture**<br>Everything I build is one link in the same chain. A sensor feels something, a chip reacts, a device sends it, a pipeline cleans it, a model finds the meaning, and a person finally acts on it. I want to understand the whole chain, end to end.
+
+- **Now:** embedded and product intern at **Coovum**
+- **Built:** a chip lock, a retail warehouse, scam-catching agents
+- **Learning next:** machine learning, AI agents and cloud engineering
+- **Off the clock:** Formula 1, motorbikes and LeetCode
+- **Speaks:** Tamil, English, Hindi and a little Japanese
+- **Open to:** cloud data engineering, embedded and ML roles
+
+<br clear="right">
 
 <a id="stack"></a>
 

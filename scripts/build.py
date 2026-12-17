@@ -349,6 +349,45 @@ def log():
     svg("log-mobile.svg", 400, 250, body + packet("line", COPPER, 5, 0, 3.6), LOG_ALT)
 
 
+# ---------------------------------------------------------------- about picture
+
+
+def desk():
+    """Night desk seen from behind: the whole chain in one room, plus a cat."""
+    stars = "".join(f'<circle cx="{x}" cy="{y}" r="1.1" fill="#dfe6f0" opacity="{o}"/>' for x, y, o in ((38, 48, .8), (58, 40, .5), (74, 62, .7), (44, 74, .4), (100, 84, .6)))
+    towers = "".join(f'<rect x="{x}" y="{y}" width="{w}" height="{134-y}" fill="#16223a"/>' for x, y, w in ((26, 104, 16), (44, 92, 13), (59, 108, 18), (79, 96, 12), (93, 106, 23)))
+    lit = "".join(f'<rect x="{x}" y="{y}" width="3" height="4" fill="{GOLD}">{pulse("opacity", "1;.25;1", d)}</rect>' for x, y, d in ((31, 110, 5), (48, 100, 7), (84, 104, 6), (101, 112, 8)))
+    window = (f'<rect x="24" y="26" width="94" height="108" fill="#0a1430"/>{stars}<circle cx="94" cy="52" r="11" fill="#e9e2cf"/><circle cx="89" cy="48" r="10" fill="#0a1430"/>{towers}{lit}'
+              f'<path d="M24 26H118V134H24ZM71 26V134" fill="none" stroke="#4a5b7a" stroke-width="4"/><path d="M16 136H126" stroke="#4a5b7a" stroke-width="7" stroke-linecap="round"/>')
+    cat = (f'<g fill="#05070b"><path d="M34 133C30 112 38 102 48 102S64 112 61 133Z"/><circle cx="48" cy="98" r="10.5"/><path d="M38.5 94 38 82 47 89ZM57.500 94 58 82 49 89Z"/>'
+           f'<path d="M60 130C74 132 76 122 71 116" fill="none" stroke="#05070b" stroke-width="4.5" stroke-linecap="round">{pulse("d", "M60 130C74 132 76 122 71 116;M60 130C76 130 80 120 80 113;M60 130C74 132 76 122 71 116", 3)}</path></g>'
+           f'<g fill="{GREEN}"><ellipse cx="44" cy="97" rx="1.9" ry="2.6">{pulse("ry", "2.6;2.6;.3;2.6;2.6", 4.5)}</ellipse><ellipse cx="52" cy="97" rx="1.9" ry="2.6">{pulse("ry", "2.6;2.6;.3;2.6;2.6", 4.5)}</ellipse></g>')
+    shelf = (f'<path d="M232 88H342" stroke="#7a5a42" stroke-width="7" stroke-linecap="round"/>'
+             f'<path d="M240 84C236 58 250 48 264 48S290 58 288 74L286 84Z" fill="{COPPER}"/><path d="M262 60H289L288 73H266Q261 67 262 60Z" fill="#121a25"/><path d="M266 63H286" stroke="{BLUE}" stroke-width="2" opacity=".7"/>'
+             f'<g transform="translate(296 84)"><path d="M0-6 4-12H14L18-8 30-7 44-3V-1H0Z" fill="{RED}"/><path d="M0-15H6M1-15V-6" stroke="{RED}" stroke-width="2.4"/><path d="M15-13C18-17 23-15 24-9" fill="none" stroke="#c3cad4" stroke-width="1.6"/><circle cx="8" cy="-3.500" r="4.500" fill="#0b0e13" stroke="#8b98ac" stroke-width="1.6"/><circle cx="35" cy="-3.500" r="4.500" fill="#0b0e13" stroke="#8b98ac" stroke-width="1.6"/></g>')
+    code = "".join(f'<path d="M{136+o} {118+i*9}H{136+o+w}" stroke="{c}" stroke-width="3" stroke-linecap="round"/>' for i, (o, w, c) in enumerate(((0, 26, BLUE), (6, 34, "#4b5a72"), (6, 22, GOLD), (12, 26, "#4b5a72"), (6, 30, GREEN), (0, 18, BLUE), (0, 30, "#4b5a72"))))
+    cols = "".join(f'<rect x="{206+i*13}" y="{176-h}" width="9" height="{h}" rx="1.5" fill="{c}">{pulse("height", f"{h};{g};{h}", d)}{pulse("y", f"{176-h};{176-g};{176-h}", d)}</rect>' for i, (h, g, c, d) in enumerate(((24, 40, GREEN, 3), (44, 28, BLUE, 3.5), (30, 50, COPPER, 2.7), (52, 36, GOLD, 4))))
+    screen = (f'<path d="M184 196H206V258H184Z" fill="#2a3648"/><rect x="122" y="102" width="146" height="98" rx="7" fill="#05070b" stroke="#56647a" stroke-width="3"/>{code}<path d="M194 112V190" stroke="{LINE}" stroke-width="1.5"/>{cols}<path d="M202 177H260" stroke="#56647a" stroke-width="1.5"/>'
+              f'<path d="M204 124 218 118 232 121 246 112 258 114" fill="none" stroke="{INK}" stroke-width="1.8" opacity=".8"/>')
+    wave = "M0 0" + "".join(f"c4-14 8-14 12 0s8 14 12 0" for _ in range(6))
+    scope_box = (f'<rect x="24" y="196" width="84" height="64" rx="6" fill="#263347" stroke="#56647a" stroke-width="2"/><rect x="31" y="203" width="52" height="42" rx="3" fill="#06120d"/><clipPath id="tube"><rect x="31" y="203" width="52" height="42" rx="3"/></clipPath>'
+                 f'<g clip-path="url(#tube)"><g><path transform="translate(31 224)" d="{wave}" fill="none" stroke="{GREEN}" stroke-width="2"/><animateTransform attributeName="transform" type="translate" from="0 0" to="-24 0" dur="1.2s" repeatCount="indefinite"/></g></g>'
+                 f'<circle cx="95" cy="211" r="5" fill="#8b98ac"/><circle cx="95" cy="227" r="5" fill="#8b98ac"/><circle cx="95" cy="241" r="3" fill="{RED}"/><path d="M34 252H80" stroke="#56647a" stroke-width="3"/>')
+    leds = "".join(f'<circle cx="{284+i*8}" cy="249" r="2.2" fill="{c}">{pulse("opacity", "1;.1;1", 1.2, i*.3)}</circle>' for i, c in enumerate((GREEN, COPPER, GREEN, BLUE)))
+    board = (f'<rect x="276" y="208" width="60" height="48" rx="4" fill="#14432f" stroke="#2f7a57" stroke-width="1.6"/><path d="M276 222H292M276 230H292M316 222H336M316 230H336M300 208V214M308 208V214" stroke="#4fae82" stroke-width="1.4"/><rect x="292" y="214" width="24" height="24" rx="2" fill="#0b0e13" stroke="#8b98ac"/>{leds}'
+             f'<path d="M336 232C350 232 350 214 345 200" fill="none" stroke="#56647a" stroke-width="2.4"/>')
+    chai = (f'<path d="M248 238H268L265 260H251Z" fill="#b9733f"/><path d="M247 236H269" stroke="#dfe6f0" stroke-width="2.4"/>'
+            + "".join(f'<path d="M{x} 231c-4-6 4-8 0-15" fill="none" stroke="#dfe6f0" stroke-width="1.8" stroke-linecap="round" opacity="0">{pulse("opacity", "0;.7;0", 2.6, b)}</path>' for x, b in ((254, 0), (262, 1.2))))
+    you = ('<rect x="146" y="300" width="98" height="70" rx="16" fill="#131b28" stroke="#33415a" stroke-width="2"/>'
+           '<path d="M120 360C118 308 134 282 168 274L222 274C256 282 272 308 270 360Z" fill="#4c6a91"/><path d="M168 274C176 288 214 288 222 274L214 264H176Z" fill="#3b5475"/><path d="M195 286V360M142 300C148 316 150 336 150 360M248 300C242 316 240 336 240 360" stroke="#3b5475" stroke-width="2.4" fill="none"/>'
+           '<rect x="183" y="250" width="24" height="24" rx="8" fill="#a9785a"/><path d="M166 236C160 206 176 192 196 192S230 206 224 236C222 252 210 259 195 259S168 252 166 236Z" fill="#14100f"/><path d="M172 206C176 190 192 184 206 188 220 188 228 200 225 214 214 202 190 200 172 206Z" fill="#1f1917"/>'
+           f'<path d="M164 232C158 178 232 178 226 232" fill="none" stroke="{COPPER}" stroke-width="5" stroke-linecap="round"/><rect x="157" y="222" width="13" height="26" rx="6" fill="{COPPER}"/><rect x="220" y="222" width="13" height="26" rx="6" fill="{COPPER}"/>')
+    glow = f'<defs><radialGradient id="glow"><stop stop-color="{BLUE}" stop-opacity=".28"/><stop offset="1" stop-color="{BLUE}" stop-opacity="0"/></radialGradient></defs><circle cx="195" cy="156" r="150" fill="url(#glow)"/>'
+    table = '<rect y="258" width="360" height="13" fill="#7a5a42"/><rect y="271" width="360" height="89" fill="#0a0f17"/><path d="M0 271H360" stroke="#4d3829" stroke-width="3"/>'
+    svg("about.svg", 360, 360, glow + window + cat + shelf + screen + scope_box + board + chai + table + you,
+        "Nandavelan at a desk at night, seen from behind, with an oscilloscope, an FPGA board, dashboards, chai, a bike helmet and a race car on the shelf, and a black cat in the window.", bg="#0f1828", gap=6, side=8)
+
+
 # ---------------------------------------------------------------- bench
 
 # name, a few words, colour, icon drawn with strokes on a 24 px grid
@@ -419,6 +458,6 @@ def buttons():
 
 
 if __name__ == "__main__":
-    hero(); stack(); datasheet(); builds(); scan(); bench(); log(); road()
+    hero(); stack(); datasheet(); builds(); scan(); desk(); bench(); log(); road()
     buttons()
     print("drew", len(list(ASSETS.glob("*.svg"))), "cards")
