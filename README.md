@@ -127,10 +127,11 @@ I'm currently diving deeper into **cloud and data engineering**, the **VLSI desi
 
 | Project | What it does | Built with |
 |---|---|---|
+| [AGV Line Follower](https://github.com/NANDAVELAN/agv-line-follower) | Robot that follows a line, stops for obstacles and reacts to colours, plus the PID versions that led to it | Arduino, C++, L298N, TCS3200 |
 | [Smart Classroom](https://github.com/NANDAVELAN/smartclassroom) | MQTT monitoring with fire risk, anomaly detection and AQI forecasting on simulated sensor data | Arduino, MQTT, scikit-learn, Streamlit |
 | [STM32 FreeRTOS Projects](https://github.com/NANDAVELAN/stm32-freertos-projects) | Queues, semaphores and task control, one idea per project | STM32, FreeRTOS, C |
 | [Air Quality Monitor](https://github.com/NANDAVELAN/AQI) | Combines two gas sensors into one air quality score | STM32, ADC with DMA, C |
-| [LPC1768 Lab Programs](https://github.com/NANDAVELAN/lpc1768-lab-programs) | ADC, DAC, PWM, RTC, UART, I²C EEPROM, interrupts and stepper motor on an ARM Cortex-M3 | LPC1768, Keil, C |
+| [Embedded ARM Programs](https://github.com/NANDAVELAN/embedded-arm-programs) | ADC, DAC, PWM, RTC, UART, I²C EEPROM, interrupts and stepper motor on an ARM Cortex-M3 | LPC1768, Keil, C |
 | [DeepSafe](https://github.com/NANDAVELAN/deepsafe-edge-pipeline) | Safety monitoring for confined-space workers: anomaly detection, risk scoring and a live dashboard. Team hackathon project; the FPGA side is in the [team repo](https://github.com/omsharma-18/RoboChipX-Hackathon---Team-Hazard-Hunters) | PYNQ-Z2, Python, Flask |
 
 ---
