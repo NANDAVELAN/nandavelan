@@ -119,6 +119,7 @@ I'm currently diving deeper into **cloud and data engineering**, the **VLSI desi
 | [ScamShield](https://github.com/NANDAVELAN/scamshield) | Checks suspicious messages with parallel AI agents and safety guardrails | Python, Google ADK, Android |
 | [PadhAI](https://github.com/NANDAVELAN/PadhAi) | Turns a student's own notes into a tutor with citations, quizzes and flashcards (team project, in development) | FastAPI, pgvector, React |
 | [Port Detective](https://github.com/NANDAVELAN/portdetect) | Finds which process or Docker container is using a port | Python CLI |
+| [LifeLink+](https://github.com/NANDAVELAN/lifelink-plus) | Connects volunteers, NGOs and admins, with AI case triage and campaign writing | React, Express, Firebase, Gemini |
 
 **Embedded and IoT**
 
@@ -127,7 +128,7 @@ I'm currently diving deeper into **cloud and data engineering**, the **VLSI desi
 | [Smart Classroom](https://github.com/NANDAVELAN/smartclassroom) | MQTT monitoring with fire risk, anomaly detection and AQI forecasting on simulated sensor data | Arduino, MQTT, scikit-learn, Streamlit |
 | [STM32 FreeRTOS Projects](https://github.com/NANDAVELAN/stm32-freertos-projects) | Queues, semaphores and task control, one idea per project | STM32, FreeRTOS, C |
 | [Air Quality Monitor](https://github.com/NANDAVELAN/AQI) | Combines two gas sensors into one air quality score | STM32, ADC with DMA, C |
-| [DeepSafe](https://github.com/omsharma-18/RoboChipX-Hackathon---Team-Hazard-Hunters) | FPGA safety system for confined spaces (team hackathon project) | PYNQ-Z2, Verilog, Python |
+| [DeepSafe](https://github.com/NANDAVELAN/deepsafe-edge-pipeline) | Safety monitoring for confined-space workers: anomaly detection, risk scoring and a live dashboard. Team hackathon project; the FPGA side is in the [team repo](https://github.com/omsharma-18/RoboChipX-Hackathon---Team-Hazard-Hunters) | PYNQ-Z2, Python, Flask |
 
 ---
 
