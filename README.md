@@ -127,7 +127,7 @@ I'm currently diving deeper into **cloud and data engineering**, the **VLSI desi
 
 | Project | What it does | Built with |
 |---|---|---|
-| [AGV Line Follower](https://github.com/NANDAVELAN/agv-line-follower) | Robot that follows a line, stops for obstacles and reacts to colours, plus the PID versions that led to it | Arduino, C++, L298N, TCS3200 |
+| [AGV Line Follower](https://github.com/NANDAVELAN/agv-line-follower) | PID line-following robot that stops for obstacles and reacts to colour markers | Arduino Uno, C++, L298N, TCS3200 |
 | [Smart Classroom](https://github.com/NANDAVELAN/smartclassroom) | MQTT monitoring with fire risk, anomaly detection and AQI forecasting on simulated sensor data | Arduino, MQTT, scikit-learn, Streamlit |
 | [STM32 FreeRTOS Projects](https://github.com/NANDAVELAN/stm32-freertos-projects) | Queues, semaphores and task control, one idea per project | STM32, FreeRTOS, C |
 | [Air Quality Monitor](https://github.com/NANDAVELAN/AQI) | Combines two gas sensors into one air quality score | STM32, ADC with DMA, C |
