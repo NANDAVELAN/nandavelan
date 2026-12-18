@@ -144,10 +144,16 @@ def trace(x, y, w, h, weeks):
             f'<path d="{line} V{y+h}H{x}Z" fill="url(#fade)"/><path id="trace" d="{line}" fill="none" stroke="{COPPER}" stroke-width="2" stroke-linejoin="round"/>{packet("trace", INK, 8, 0, 3)}')
 
 
+# Pirelli compound colours. Written as rgb() on purpose: the light-mode twin only swaps #hex colours, so tyres stay black.
+COMPOUND = {"Easy": "rgb(225,6,0)", "Medium": "rgb(255,210,0)", "Hard": "rgb(240,240,236)"}
+
+
 def tyre(x, y, colour, count, name, dur):
-    ticks = f'<circle r="27" fill="none" stroke="{colour}" stroke-width="5" stroke-dasharray="62 22.8"/>'
-    return (f'<g transform="translate({x} {y})"><circle r="38" fill="#141a22" stroke="#56647a" stroke-width="1.5"/><g>{ticks}<animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="{dur}s" repeatCount="indefinite"/></g>'
-            f'<circle r="20" fill="{BG}"/>' + t(0, 9, str(count), 27, INK, "s", "middle") + t(0, 59, name, 12.5, colour, anchor="middle") + "</g>")
+    band = COMPOUND[name]
+    ticks = f'<circle r="27" fill="none" stroke="{band}" stroke-width="5" stroke-dasharray="62 22.8"/>'
+    sidewall = '<circle r="38" fill="rgb(14,15,17)" stroke="rgb(58,62,70)" stroke-width="2"/><circle r="33" fill="none" stroke="rgb(34,37,42)" stroke-width="1.5"/>'
+    return (f'<g transform="translate({x} {y})">{sidewall}<g>{ticks}<animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="{dur}s" repeatCount="indefinite"/></g>'
+            '<circle r="20" fill="rgb(24,26,30)" stroke="rgb(70,75,84)" stroke-width="1.5"/>' + t(0, 9, str(count), 27, "rgb(255,255,255)", "s", "middle") + t(0, 59, name, 12.5, colour, anchor="middle") + "</g>")
 
 
 def telemetry(gh, lc):

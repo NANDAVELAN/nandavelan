@@ -352,12 +352,19 @@ def log():
 # ---------------------------------------------------------------- about picture
 
 
-def desk():
-    """Night desk seen from behind: the whole chain in one room, plus a cat."""
+def desk(day=False):
+    """Desk seen from behind: the whole chain in one room, plus a cat. Night for dark mode, morning for light mode."""
     stars = "".join(f'<circle cx="{x}" cy="{y}" r="1.1" fill="#dfe6f0" opacity="{o}"/>' for x, y, o in ((38, 48, .8), (58, 40, .5), (74, 62, .7), (44, 74, .4), (100, 84, .6)))
     towers = "".join(f'<rect x="{x}" y="{y}" width="{w}" height="{134-y}" fill="#16223a"/>' for x, y, w in ((26, 104, 16), (44, 92, 13), (59, 108, 18), (79, 96, 12), (93, 106, 23)))
     lit = "".join(f'<rect x="{x}" y="{y}" width="3" height="4" fill="{GOLD}">{pulse("opacity", "1;.25;1", d)}</rect>' for x, y, d in ((31, 110, 5), (48, 100, 7), (84, 104, 6), (101, 112, 8)))
-    window = (f'<rect x="24" y="26" width="94" height="108" fill="#0a1430"/>{stars}<circle cx="94" cy="52" r="11" fill="#e9e2cf"/><circle cx="89" cy="48" r="10" fill="#0a1430"/>{towers}{lit}'
+    sky = f'<rect x="24" y="26" width="94" height="108" fill="#0a1430"/>{stars}<circle cx="94" cy="52" r="11" fill="#e9e2cf"/><circle cx="89" cy="48" r="10" fill="#0a1430"/>'
+    if day:
+        towers = towers.replace('fill="#16223a"', 'fill="#8fa3c2"')
+        lit = ""
+        sky = ('<defs><linearGradient id="dawn" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#8ec9f0"/><stop offset=".72" stop-color="#ffe3b0"/><stop offset="1" stop-color="#ffc58a"/></linearGradient></defs>'
+               f'<rect x="24" y="26" width="94" height="108" fill="url(#dawn)"/><circle cx="92" cy="62" r="20" fill="#ffd36b" opacity=".35">{pulse("r", "18;23;18", 4)}</circle><circle cx="92" cy="62" r="12" fill="#ffcb52"/>'
+               '<path d="M30 44h22M36 40h12M62 96h18M67 92h9" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".9"/>')
+    window = (f'{sky}{towers}{lit}'
               f'<path d="M24 26H118V134H24ZM71 26V134" fill="none" stroke="#4a5b7a" stroke-width="4"/><path d="M16 136H126" stroke="#4a5b7a" stroke-width="7" stroke-linecap="round"/>')
     cat = (f'<g fill="#05070b"><path d="M34 133C30 112 38 102 48 102S64 112 61 133Z"/><circle cx="48" cy="98" r="10.5"/><path d="M38.5 94 38 82 47 89ZM57.500 94 58 82 49 89Z"/>'
            f'<path d="M60 130C74 132 76 122 71 116" fill="none" stroke="#05070b" stroke-width="4.5" stroke-linecap="round">{pulse("d", "M60 130C74 132 76 122 71 116;M60 130C76 130 80 120 80 113;M60 130C74 132 76 122 71 116", 3)}</path></g>'
@@ -382,10 +389,11 @@ def desk():
            '<path d="M120 360C118 308 134 282 168 274L222 274C256 282 272 308 270 360Z" fill="#4c6a91"/><path d="M168 274C176 288 214 288 222 274L214 264H176Z" fill="#3b5475"/><path d="M195 286V360M142 300C148 316 150 336 150 360M248 300C242 316 240 336 240 360" stroke="#3b5475" stroke-width="2.4" fill="none"/>'
            '<rect x="183" y="250" width="24" height="24" rx="8" fill="#a9785a"/><path d="M166 236C160 206 176 192 196 192S230 206 224 236C222 252 210 259 195 259S168 252 166 236Z" fill="#14100f"/><path d="M172 206C176 190 192 184 206 188 220 188 228 200 225 214 214 202 190 200 172 206Z" fill="#1f1917"/>'
            f'<path d="M164 232C158 178 232 178 226 232" fill="none" stroke="{COPPER}" stroke-width="5" stroke-linecap="round"/><rect x="157" y="222" width="13" height="26" rx="6" fill="{COPPER}"/><rect x="220" y="222" width="13" height="26" rx="6" fill="{COPPER}"/>')
-    glow = f'<defs><radialGradient id="glow"><stop stop-color="{BLUE}" stop-opacity=".28"/><stop offset="1" stop-color="{BLUE}" stop-opacity="0"/></radialGradient></defs><circle cx="195" cy="156" r="150" fill="url(#glow)"/>'
-    table = '<rect y="258" width="360" height="13" fill="#7a5a42"/><rect y="271" width="360" height="89" fill="#0a0f17"/><path d="M0 271H360" stroke="#4d3829" stroke-width="3"/>'
-    svg("about.svg", 360, 360, glow + window + cat + shelf + screen + scope_box + board + chai + table + you,
-        "Nandavelan at a desk at night, seen from behind, with an oscilloscope, an FPGA board, dashboards, chai, a bike helmet and a race car on the shelf, and a black cat in the window.", bg="#0f1828", gap=6, side=8)
+    glow = f'<defs><radialGradient id="glow"><stop stop-color="{"#ffd9a0" if day else BLUE}" stop-opacity=".28"/><stop offset="1" stop-color="{BLUE}" stop-opacity="0"/></radialGradient></defs><circle cx="195" cy="156" r="150" fill="url(#glow)"/>'
+    table = f'<rect y="258" width="360" height="13" fill="#7a5a42"/><rect y="271" width="360" height="89" fill="{"#cdd6e2" if day else "#0a0f17"}"/><path d="M0 271H360" stroke="#4d3829" stroke-width="3"/>'
+    svg("about-light.svg" if day else "about.svg", 360, 360, glow + window + cat + shelf + screen + scope_box + board + chai + table + you,
+        f"Nandavelan at a desk {'on a sunny morning' if day else 'at night'}, seen from behind, with an oscilloscope, an FPGA board, dashboards, chai, a bike helmet and a race car on the shelf, and a black cat in the window.",
+        bg="#eef2f7" if day else "#0f1828", gap=6, side=8, night=True, border="#c3ccd8" if day else "#33415a")
 
 
 # ---------------------------------------------------------------- bench
@@ -427,18 +435,34 @@ def bike():
             + f'<path d="M58-82 70-66 86-66" fill="none" stroke="#4a5b76" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/><circle cx="71" cy="-97" r="13.5" fill="{INK}"/><path d="M74-103H85A13.5 13.5 0 0 1 84-92L74-94Z" fill="#16202c"/>')
 
 
-def road():
-    stars = "".join(f'<circle cx="{x}" cy="{y}" r="{r}" fill="#c3cad4" opacity="{o}"/>' for x, y, r, o in
-                    ((60, 30, 1.2, .6), (140, 64, 1, .4), (230, 24, 1.4, .7), (330, 52, 1, .5), (430, 20, 1.2, .5), (520, 58, 1, .4), (610, 26, 1.3, .6), (800, 70, 1, .5)))
-    hills = f'<path d="M0 118 90 84 170 106 270 70 370 104 480 78 590 108 700 82 790 104 860 90V140H0Z" fill="#0d131c"/>'
-    moon = f'<circle cx="560" cy="72" r="15" fill="#e9e2cf"/><circle cx="554" cy="67" r="13.5" fill="{BG}"/>'
-    dashes = "".join(f'<rect x="{i*72}" y="166" width="38" height="4" fill="#56647a"/>' for i in range(14))
-    body = (f'{stars}{moon}{hills}<rect y="134" width="860" height="66" fill="#0e131b"/><path d="M0 134H860" stroke="{LINE2}" stroke-width="2"/>'
-            f'<g>{dashes}<animateTransform attributeName="transform" type="translate" from="0 0" to="-72 0" dur=".7s" repeatCount="indefinite"/></g>'
-            f'<defs><linearGradient id="beam"><stop stop-color="#fff6d8" stop-opacity=".5"/><stop offset="1" stop-color="#fff6d8" stop-opacity="0"/></linearGradient></defs>'
-            f'<g><path d="M206 98 470 78V158L206 106Z" fill="url(#beam)"/><g transform="translate(102 156)">{bike()}</g><animateTransform attributeName="transform" type="translate" values="0 0;0 -1.5;0 0;0 1;0 0" dur=".6s" repeatCount="indefinite"/></g>')
-    body += t(824, 112, "See you on the road.", 32, INK, "s", "end")
-    svg("road.svg", 860, 156, f'<g transform="translate(0 -38)">{body}</g>', "A motorbike rides a night road with its headlight on. See you on the road.")
+def road(day=False):
+    """Bike on the road: a night ride for dark mode, sunny mountains for light mode."""
+    dashes = "".join(f'<rect x="{i*72}" y="166" width="38" height="4" fill="{"#f5f7fa" if day else "#56647a"}"/>' for i in range(14))
+    if day:
+        sky = ('<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#6fb8ec"/><stop offset="1" stop-color="#d6ecfa"/></linearGradient></defs>'
+               '<rect y="38" width="860" height="100" fill="url(#sky)"/>'
+               f'<circle cx="420" cy="62" r="30" fill="#ffd96b" opacity=".35">{pulse("r", "28;34;28", 4)}</circle><circle cx="420" cy="62" r="17" fill="#ffcb47"/>'
+               '<g fill="#fff" opacity=".9"><path d="M120 70h46a10 10 0 0 0-18-9 13 13 0 0 0-24 3 8 8 0 0 0-4 6Z"/><path d="M700 62h40a9 9 0 0 0-16-8 11 11 0 0 0-21 3 7 7 0 0 0-3 5Z"/></g>')
+        land = ('<path d="M0 124 70 84 120 104 210 58 290 100 360 78 450 112 540 66 640 108 720 74 800 100 860 82V140H0Z" fill="#8aa0bf"/>'
+                '<path d="M186 72 210 58 232 74 222 70 210 78 198 70ZM516 80 540 66 562 82 551 78 540 86 528 78ZM698 86 720 74 740 88 730 84 720 90 709 84Z" fill="#fff"/>'
+                '<path d="M0 132 110 112 230 126 360 106 500 128 640 110 760 126 860 114V140H0Z" fill="#6aa86a"/>')
+        ground = '<rect y="134" width="860" height="66" fill="#5c6573"/><path d="M0 134H860" stroke="#3f7d46" stroke-width="3"/>'
+        text = t(824, 112, "See you on the road.", 32, "#1f2328", "s", "end", extra='stroke="#ffffff" stroke-width="5" paint-order="stroke"')
+        beam = ""
+    else:
+        stars = "".join(f'<circle cx="{x}" cy="{y}" r="{r}" fill="#c3cad4" opacity="{o}"/>' for x, y, r, o in
+                        ((60, 30, 1.2, .6), (140, 64, 1, .4), (230, 24, 1.4, .7), (330, 52, 1, .5), (430, 20, 1.2, .5), (520, 58, 1, .4), (610, 26, 1.3, .6), (800, 70, 1, .5)))
+        sky = stars + f'<circle cx="560" cy="72" r="15" fill="#e9e2cf"/><circle cx="554" cy="67" r="13.5" fill="{BG}"/>'
+        land = '<path d="M0 118 90 84 170 106 270 70 370 104 480 78 590 108 700 82 790 104 860 90V140H0Z" fill="#0d131c"/>'
+        ground = f'<rect y="134" width="860" height="66" fill="#0e131b"/><path d="M0 134H860" stroke="{LINE2}" stroke-width="2"/>'
+        text = t(824, 112, "See you on the road.", 32, INK, "s", "end")
+        beam = ('<defs><linearGradient id="beam"><stop stop-color="#fff6d8" stop-opacity=".5"/><stop offset="1" stop-color="#fff6d8" stop-opacity="0"/></linearGradient></defs>'
+                '<path d="M206 98 470 78V158L206 106Z" fill="url(#beam)"/>')
+    body = (f'{sky}{land}{ground}<g>{dashes}<animateTransform attributeName="transform" type="translate" from="0 0" to="-72 0" dur=".7s" repeatCount="indefinite"/></g>'
+            f'<g>{beam}<g transform="translate(102 156)">{bike()}</g><animateTransform attributeName="transform" type="translate" values="0 0;0 -1.5;0 0;0 1;0 0" dur=".6s" repeatCount="indefinite"/></g>{text}')
+    svg("road-light.svg" if day else "road.svg", 860, 156, f'<g transform="translate(0 -38)">{body}</g>',
+        f"A motorbike rides {'through sunny mountains' if day else 'a night road with its headlight on'}. See you on the road.",
+        bg="#d6ecfa" if day else BG, night=True, border="#c3ccd8" if day else "#33415a")
 
 
 # Brand icons from Simple Icons (CC0), on a 24 px grid.
@@ -458,6 +482,6 @@ def buttons():
 
 
 if __name__ == "__main__":
-    hero(); stack(); datasheet(); builds(); scan(); desk(); bench(); log(); road()
+    hero(); stack(); datasheet(); builds(); scan(); desk(); desk(day=True); bench(); log(); road(); road(day=True)
     buttons()
     print("drew", len(list(ASSETS.glob("*.svg"))), "cards")

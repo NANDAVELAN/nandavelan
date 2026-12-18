@@ -1,6 +1,8 @@
 """Shared drawing kit: colours, embedded fonts and small SVG helpers. Standard library only."""
 
 import base64
+import colorsys
+import re
 from html import escape
 from pathlib import Path
 
@@ -76,7 +78,18 @@ def pulse(attr, values, dur, begin=0):
     return f'<animate attributeName="{attr}" values="{values}" dur="{dur}s" begin="{begin}s" repeatCount="indefinite"/>'
 
 
-def svg(name, w, h, body, label, bg=BG, radius=12, gap=0, side=9, border="#33415a"):
+def light(hex_colour):
+    """Light-theme twin of a colour: neutrals flip dark and light, bright accents darken so they stay readable on white."""
+    r, g, b = (int(hex_colour[i:i + 2], 16) / 255 for i in (1, 3, 5))
+    h, lum, s = colorsys.rgb_to_hls(r, g, b)
+    if s > .35 and lum > .45:
+        lum = .32 if .1 < h < .2 else .40  # yellows look lighter than they are, so go darker
+    else:
+        lum = 1 - lum * .94
+    return "#%02x%02x%02x" % tuple(round(v * 255) for v in colorsys.hls_to_rgb(h, lum, s))
+
+
+def svg(name, w, h, body, label, bg=BG, radius=12, gap=0, side=9, border="#33415a", night=False):
     """Write a bordered card. `gap` and `side` add empty space around it, because README images cannot have margins."""
     ASSETS.mkdir(exist_ok=True)
     full_w, full_h = w + 2 * side, h + gap
@@ -87,3 +100,7 @@ def svg(name, w, h, body, label, bg=BG, radius=12, gap=0, side=9, border="#33415
         f'<rect x=".75" y=".75" width="{w-1.5}" height="{h-1.5}" rx="{radius-.75}" fill="none" stroke="{border}" stroke-width="1.5"/></svg>\n'
     )
     (ASSETS / name).write_text(doc, encoding="utf-8", newline="\n")
+    # Night scenes stay dark in light mode; every other card gets a light twin. The embedded fonts are base64, so no #hex inside them.
+    if not night:
+        twin = re.sub(r"#[0-9a-fA-F]{6}\b", lambda m: light(m.group(0)), doc)
+        (ASSETS / name.replace(".svg", "-light.svg")).write_text(twin, encoding="utf-8", newline="\n")
